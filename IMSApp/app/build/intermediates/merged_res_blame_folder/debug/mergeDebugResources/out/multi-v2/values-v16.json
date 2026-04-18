@@ -1,0 +1,20 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.ims.app-mergeDebugResources-68:/values-v16/values-v16.xml",
+            "map": [
+                {
+                    "source": "/home/divyansh/.gradle/caches/9.4.1/transforms/e1cb01b3f2a311de62dd982cf4a6f18a/transformed/appcompat-1.6.1/res/values-v16/values-v16.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endLines": "5",
+                        "endColumns": "12",
+                        "endOffsets": "223"
+                    }
+                }
+            ]
+        }
+    ]
+}

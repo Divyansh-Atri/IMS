@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.ims.app-mergeDebugResources-68:/values-v30/values-v30.xml",
+            "map": [
+                {
+                    "source": "/home/divyansh/.gradle/caches/9.4.1/transforms/a2eed2129fb023d2f8bce969d1dea7d2/transformed/material3-release/res/values-v30/values-v30.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "72",
+                        "endOffsets": "123"
+                    }
+                }
+            ]
+        }
+    ]
+}
