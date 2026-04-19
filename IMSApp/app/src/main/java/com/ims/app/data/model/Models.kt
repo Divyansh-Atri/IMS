@@ -56,6 +56,18 @@ data class AttendanceEntry(
 
 @Serializable
 @IgnoreExtraProperties
+data class SubjectAttendanceSummary(
+    val subject: String,
+    val presentCount: Int = 0,
+    val absentCount: Int = 0,
+    val leaveCount: Int = 0,
+    val totalSessions: Int = 0,
+    val attendancePercentage: Int = 0,
+    val status: AttendanceStatus = AttendanceStatus.ABSENT
+)
+
+@Serializable
+@IgnoreExtraProperties
 data class ExamComponent(
     val name: String,
     val maxMarks: Int,

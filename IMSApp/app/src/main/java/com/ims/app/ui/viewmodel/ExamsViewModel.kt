@@ -28,6 +28,9 @@ class ExamsViewModel(
     var selectedExamId by mutableStateOf<String?>(null)
         private set
 
+    var editingExamId by mutableStateOf<String?>(null)
+        private set
+
     var gradeMinPercent by mutableStateOf("")
     var gradeMaxPercent by mutableStateOf("")
     var gradeLabel by mutableStateOf("")
@@ -85,33 +88,53 @@ class ExamsViewModel(
         publishMessage = "Component removed."
     }
 
-    fun createExam() {
+    private fun validateExamDraft(): Boolean {
         if (title.isBlank() || date.isBlank()) {
             publishMessage = "Please fill exam title and date."
-            return
+            return false
         }
 
         if (!isExamDateAfterToday(date.trim())) {
             publishMessage = "Exam date must be after today."
-            return
+            return false
         }
 
         if (draftComponents.isEmpty()) {
             publishMessage = "Add at least Theory/Lab components manually before creating exam."
-            return
+            return false
         }
 
-        val totalWeight = draftComponents.sumOf { it.weightage }
-        if (totalWeight != 100) {
-            publishMessage = "Component weightage must total 100."
-            return
+        return true
+    }
+
+    private fun normalizeComponents(components: List<ExamComponent>): List<ExamComponent> {
+        if (components.isEmpty()) return components
+        val totalWeight = components.sumOf { it.weightage }
+        if (totalWeight <= 0) return components
+        if (totalWeight == 100) return components
+
+        var assigned = 0
+        return components.mapIndexed { index, component ->
+            val adjusted = if (index == components.lastIndex) {
+                (100 - assigned).coerceAtLeast(1)
+            } else {
+                ((component.weightage * 100f) / totalWeight).toInt().coerceAtLeast(1)
+            }
+            assigned += adjusted
+            component.copy(weightage = adjusted)
         }
+    }
+
+    fun createExam() {
+        if (!validateExamDraft()) return
+
+        val normalizedComponents = normalizeComponents(draftComponents)
 
         val createdExam = repository.createExam(
             title = title.trim(),
             type = type.trim(),
             date = date.trim(),
-            components = draftComponents
+            components = normalizedComponents
         )
         exams = repository.getExams()
         selectExam(createdExam.id)
@@ -119,6 +142,65 @@ class ExamsViewModel(
         date = ""
         draftComponents = emptyList()
         publishMessage = "Exam created successfully."
+    }
+
+    fun startEditingExam(examId: String) {
+        val exam = exams.firstOrNull { it.id == examId } ?: run {
+            publishMessage = "Unable to load exam for editing."
+            return
+        }
+
+        editingExamId = exam.id
+        title = exam.title
+        type = exam.type
+        date = exam.date
+        draftComponents = exam.components
+        componentName = ""
+        componentMaxMarks = ""
+        componentWeightage = ""
+        publishMessage = "Editing ${exam.title}."
+    }
+
+    fun cancelEditing() {
+        editingExamId = null
+        title = ""
+        type = "Marks"
+        date = ""
+        draftComponents = emptyList()
+        componentName = ""
+        componentMaxMarks = ""
+        componentWeightage = ""
+        publishMessage = ""
+    }
+
+    fun saveExamDraft(): Boolean {
+        if (editingExamId == null) {
+            createExam()
+            return publishMessage == "Exam created successfully."
+        }
+
+        if (!validateExamDraft()) return false
+
+        val examId = editingExamId ?: return false
+        val normalizedComponents = normalizeComponents(draftComponents)
+
+        val updated = repository.updateExam(
+            examId = examId,
+            type = type.trim(),
+            date = date.trim(),
+            components = normalizedComponents
+        )
+
+        if (updated == null) {
+            publishMessage = "Unable to update exam."
+            return false
+        }
+
+        exams = repository.getExams()
+        selectExam(updated.id)
+        cancelEditing()
+        publishMessage = "Exam updated successfully."
+        return true
     }
 
     private fun isExamDateAfterToday(inputDate: String): Boolean {

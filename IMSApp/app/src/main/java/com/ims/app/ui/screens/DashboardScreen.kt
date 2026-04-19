@@ -11,8 +11,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
@@ -109,7 +107,7 @@ fun DashboardScreen(
                         modifier = Modifier
                             .align(Alignment.TopEnd)
                             .background(Color(0xFF6F7087), RoundedCornerShape(99.dp))
-                            .clickable { onLogout() }
+                            .clickable { onOpenSettings() }
                             .padding(horizontal = 14.dp, vertical = 11.dp)
                     ) {
                         Text(
@@ -203,36 +201,8 @@ fun DashboardScreen(
                 }
             }
 
-            item {
-                Text("Latest News", color = TextMuted, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-            }
-
-            items(viewModel.latestNews) { news ->
-                HiFiCard(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)) {
-                    Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text(text = "⚑ $news", color = TextHigh, style = MaterialTheme.typography.bodyLarge)
-                        Text(text = "Tap to read more →", color = TextMuted, style = MaterialTheme.typography.bodySmall)
-                    }
-                }
-            }
-
-            item {
-                Text("Recent Activity", color = TextMuted, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-            }
-
-            item {
-                HiFiCard(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp)) {
-                    Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text("• Marks entered for CS-A Maths", color = TextMuted)
-                        Text("• Attendance marked - CS-B", color = TextMuted)
-                    }
-                }
-            }
-
-            item {
-                Spacer(modifier = Modifier.height(90.dp))
-            }
         }
+
 
         HiFiBottomTabBar(
             selected = "home",

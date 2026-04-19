@@ -17,12 +17,16 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.focus.FocusManager
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.unit.dp
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -48,7 +52,14 @@ fun DatePickerInputField(
     label: String,
     onDateSelected: (String) -> Unit,
     modifier: Modifier = Modifier,
-    focusManager: FocusManager = LocalFocusManager.current
+    focusManager: FocusManager = LocalFocusManager.current,
+    shape: Shape = RoundedCornerShape(14.dp),
+    focusedContainerColor: Color = Color.Transparent,
+    unfocusedContainerColor: Color = Color.Transparent,
+    focusedBorderColor: Color = Color.Unspecified,
+    unfocusedBorderColor: Color = Color.Unspecified,
+    focusedTextColor: Color = Color.Unspecified,
+    unfocusedTextColor: Color = Color.Unspecified
 ) {
     var showPicker by remember { mutableStateOf(false) }
     val interactionSource = remember { MutableInteractionSource() }
@@ -58,14 +69,32 @@ fun DatePickerInputField(
         onValueChange = {},
         readOnly = true,
         label = { Text(label) },
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier
+            .fillMaxWidth()
+            .pointerInput(Unit) {
+                detectTapGestures(
+                    onTap = {
+                        showPicker = true
+                        focusManager.clearFocus(force = true)
+                    }
+                )
+            },
         singleLine = true,
+        shape = shape,
         interactionSource = interactionSource,
         keyboardOptions = KeyboardOptions.Default,
         keyboardActions = KeyboardActions(
             onDone = {
                 focusManager.clearFocus(force = true)
             }
+        ),
+        colors = androidx.compose.material3.OutlinedTextFieldDefaults.colors(
+            focusedContainerColor = focusedContainerColor,
+            unfocusedContainerColor = unfocusedContainerColor,
+            focusedBorderColor = focusedBorderColor,
+            unfocusedBorderColor = unfocusedBorderColor,
+            focusedTextColor = focusedTextColor,
+            unfocusedTextColor = unfocusedTextColor
         ),
         trailingIcon = {
             TextButton(onClick = { showPicker = true }) {

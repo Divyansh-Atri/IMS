@@ -18,11 +18,19 @@ import com.ims.app.data.model.Notice
 import com.ims.app.data.model.NoticePriority
 import com.ims.app.data.model.Result
 import com.ims.app.data.model.Student
+import com.ims.app.data.model.SubjectAttendanceSummary
 import com.ims.app.data.remote.FirebaseRuntime
 import org.json.JSONArray
 import java.util.concurrent.TimeUnit
 
 class FakeImsRepository {
+    private data class AttendanceCounter(
+        val presentCount: Int = 0,
+        val absentCount: Int = 0,
+        val leaveCount: Int = 0,
+        val totalSessions: Int = 0
+    )
+
     private val gson = Gson()
 
     private val localPrefs by lazy {
@@ -99,6 +107,7 @@ class FakeImsRepository {
 
     private object InMemoryState {
         var attendanceSheet: List<AttendanceEntry>? = null
+        val subjectAttendanceStatsBySubject = mutableMapOf<String, MutableMap<String, AttendanceCounter>>()
         val exams = mutableListOf<Exam>()
         val gradeRangesByExamId = mutableMapOf<String, List<GradeRange>>()
         val publishedResultsByExamId = mutableMapOf<String, List<Result>>()
@@ -108,6 +117,7 @@ class FakeImsRepository {
 
     private data class PersistedState(
         val attendanceSheet: List<AttendanceEntry>? = null,
+        val subjectAttendanceStatsBySubject: Map<String, Map<String, AttendanceCounter>> = emptyMap(),
         val exams: List<Exam> = emptyList(),
         val gradeRangesByExamId: Map<String, List<GradeRange>> = emptyMap(),
         val publishedResultsByExamId: Map<String, List<Result>> = emptyMap(),
@@ -116,6 +126,7 @@ class FakeImsRepository {
     )
 
     companion object {
+        private val SUBJECTS = listOf("DSA", "OS", "CN", "Maths", "AI-ML")
         private const val LOCAL_PREFS_NAME = "ims_state_cache"
         private const val LOCAL_PAYLOAD_KEY = "payload"
         private val stateLock = Any()
@@ -128,6 +139,40 @@ class FakeImsRepository {
     init {
         registerFirestoreListener()
         hydrateStateFromFirebaseIfNeeded()
+
+        if (InMemoryState.exams.isEmpty()) {
+            InMemoryState.exams += listOf(
+                Exam(
+                    id = "EX101",
+                    title = "Mid-Semester Exam",
+                    type = "CS Batch A",
+                    date = "2026-04-25",
+                    components = listOf(ExamComponent("Theory", 100, 100))
+                ),
+                Exam(
+                    id = "EX102",
+                    title = "Unit Test - Maths",
+                    type = "All Batches",
+                    date = "2026-05-02",
+                    components = listOf(ExamComponent("Maths", 50, 100))
+                ),
+                Exam(
+                    id = "EX103",
+                    title = "Final - Physics",
+                    type = "CS + EC",
+                    date = "2026-05-10",
+                    components = listOf(ExamComponent("Physics", 100, 100))
+                ),
+                Exam(
+                    id = "EX104",
+                    title = "Lab Practical",
+                    type = "CS Batch B",
+                    date = "2026-03-18",
+                    components = listOf(ExamComponent("Lab", 30, 100))
+                )
+            )
+            persistState()
+        }
 
         if (InMemoryState.notices.isEmpty()) {
             InMemoryState.notices += listOf(
@@ -171,6 +216,10 @@ class FakeImsRepository {
     private fun applyPersistedState(parsed: PersistedState) {
         synchronized(stateLock) {
             InMemoryState.attendanceSheet = parsed.attendanceSheet
+            InMemoryState.subjectAttendanceStatsBySubject.clear()
+            parsed.subjectAttendanceStatsBySubject.forEach { (subject, studentStats) ->
+                InMemoryState.subjectAttendanceStatsBySubject[subject] = studentStats.toMutableMap()
+            }
             InMemoryState.exams.clear()
             InMemoryState.exams += parsed.exams
 
@@ -227,6 +276,7 @@ class FakeImsRepository {
         synchronized(stateLock) {
             val snapshot = PersistedState(
                 attendanceSheet = InMemoryState.attendanceSheet,
+                subjectAttendanceStatsBySubject = InMemoryState.subjectAttendanceStatsBySubject,
                 exams = InMemoryState.exams.toList(),
                 gradeRangesByExamId = InMemoryState.gradeRangesByExamId.toMap(),
                 publishedResultsByExamId = InMemoryState.publishedResultsByExamId.toMap(),
@@ -294,12 +344,60 @@ class FakeImsRepository {
         return normalized
     }
 
-    fun saveAttendance(entries: List<AttendanceEntry>): String {
+    fun saveAttendance(entries: List<AttendanceEntry>, subject: String = "DSA"): String {
         val normalized = normalizeAttendanceEntries(entries)
         InMemoryState.attendanceSheet = normalized
+        upsertSubjectAttendanceStats(subject, normalized)
         persistState()
         val absentCount = normalized.count { it.status == AttendanceStatus.ABSENT }
-        return "Attendance saved (${normalized.size} students, $absentCount absent)."
+        return "Attendance saved for $subject (${normalized.size} students, $absentCount absent)."
+    }
+
+    fun getSubjectAttendanceForStudent(studentId: String, subjects: List<String> = SUBJECTS): List<SubjectAttendanceSummary> {
+        return subjects.map { subject ->
+            val stats = InMemoryState.subjectAttendanceStatsBySubject[subject]?.get(studentId) ?: AttendanceCounter()
+            val percentage = if (stats.totalSessions == 0) 0 else (stats.presentCount * 100 / stats.totalSessions)
+            val status = when {
+                stats.totalSessions == 0 -> AttendanceStatus.ABSENT
+                percentage >= 75 -> AttendanceStatus.PRESENT
+                percentage >= 60 -> AttendanceStatus.LEAVE
+                else -> AttendanceStatus.ABSENT
+            }
+
+            SubjectAttendanceSummary(
+                subject = subject,
+                presentCount = stats.presentCount,
+                absentCount = stats.absentCount,
+                leaveCount = stats.leaveCount,
+                totalSessions = stats.totalSessions,
+                attendancePercentage = percentage,
+                status = status
+            )
+        }
+    }
+
+    private fun upsertSubjectAttendanceStats(subject: String, entries: List<AttendanceEntry>) {
+        val key = subject.trim().ifBlank { "DSA" }
+        val subjectMap = InMemoryState.subjectAttendanceStatsBySubject.getOrPut(key) { mutableMapOf() }
+
+        entries.forEach { entry ->
+            val previous = subjectMap[entry.student.id] ?: AttendanceCounter()
+            val updated = when (entry.status) {
+                AttendanceStatus.PRESENT -> previous.copy(
+                    presentCount = previous.presentCount + 1,
+                    totalSessions = previous.totalSessions + 1
+                )
+                AttendanceStatus.ABSENT -> previous.copy(
+                    absentCount = previous.absentCount + 1,
+                    totalSessions = previous.totalSessions + 1
+                )
+                AttendanceStatus.LEAVE -> previous.copy(
+                    leaveCount = previous.leaveCount + 1,
+                    totalSessions = previous.totalSessions + 1
+                )
+            }
+            subjectMap[entry.student.id] = updated
+        }
     }
 
     private fun normalizeAttendanceEntries(entries: List<AttendanceEntry>): List<AttendanceEntry> {
@@ -325,6 +423,21 @@ class FakeImsRepository {
         InMemoryState.exams += exam
         persistState()
         return exam
+    }
+
+    fun updateExam(examId: String, type: String, date: String, components: List<ExamComponent>): Exam? {
+        val index = InMemoryState.exams.indexOfFirst { it.id == examId }
+        if (index == -1) return null
+
+        val existing = InMemoryState.exams[index]
+        val updated = existing.copy(
+            type = type,
+            date = date,
+            components = components
+        )
+        InMemoryState.exams[index] = updated
+        persistState()
+        return updated
     }
 
     fun getExams(): List<Exam> = InMemoryState.exams.toList()

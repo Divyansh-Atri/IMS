@@ -25,8 +25,10 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.ims.app.data.model.UserRole
 import com.ims.app.ui.components.HiFiBottomTabBar
 import com.ims.app.ui.components.HiFiCard
+import com.ims.app.ui.session.SessionUser
 import com.ims.app.ui.theme.NightBackground
 import com.ims.app.ui.theme.TextHigh
 import com.ims.app.ui.theme.TextMuted
@@ -35,6 +37,7 @@ import com.ims.app.ui.viewmodel.SettingsViewModel
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(
+    currentUser: SessionUser,
     onBack: () -> Unit,
     onOpenHome: () -> Unit = {},
     onOpenAttendance: () -> Unit = {},
@@ -42,6 +45,36 @@ fun SettingsScreen(
     onLogout: () -> Unit = {},
     viewModel: SettingsViewModel = viewModel()
 ) {
+    val initials = currentUser.name.firstOrNull()?.uppercase() ?: "U"
+    val roleLabel = currentUser.role.name.lowercase().replaceFirstChar { it.uppercase() }
+    val profileMeta = when (currentUser.role) {
+        UserRole.ADMIN -> "${currentUser.username ?: "admin@ims.edu"}  ·  Administrator"
+        UserRole.TEACHER -> "${currentUser.username ?: "teacher"}  ·  Teacher"
+        UserRole.STUDENT -> "${currentUser.rollNo ?: "N/A"}  ·  Student"
+        UserRole.PARENT -> "${currentUser.username ?: "parent"}  ·  Parent"
+    }
+
+    val roleStats = when (currentUser.role) {
+        UserRole.ADMIN -> listOf("8" to "Modules", "142" to "Sessions", "36" to "Reports")
+        UserRole.TEACHER -> listOf("5" to "Classes", "78" to "Sessions", "21" to "Reports")
+        UserRole.STUDENT -> listOf("6" to "Subjects", "85%" to "Attendance", "4" to "Results")
+        UserRole.PARENT -> listOf("1" to "Ward", "85%" to "Attendance", "4" to "Results")
+    }
+
+    val accountActions = when (currentUser.role) {
+        UserRole.ADMIN -> listOf("👤" to "Edit Profile", "🔒" to "Change Password", "🌐" to "Language & Region", "🔔" to "Notifications")
+        UserRole.TEACHER -> listOf("👤" to "Edit Profile", "🔒" to "Change Password", "🌐" to "Language & Region", "🔔" to "Notifications")
+        UserRole.STUDENT -> listOf("👤" to "Edit Profile", "🔒" to "Change Password", "🌐" to "Language & Region", "🔔" to "Notifications")
+        UserRole.PARENT -> listOf("👤" to "Parent Profile", "🔒" to "Change Password", "🌐" to "Language & Region", "🔔" to "Notifications")
+    }
+
+    val instituteActions = when (currentUser.role) {
+        UserRole.ADMIN -> listOf("🏫" to "Institute Info", "📋" to "Grading System", "🕘" to "Time Zone / Currency")
+        UserRole.TEACHER -> listOf("🏫" to "Institute Info", "📋" to "Grading System", "🕘" to "Time Zone / Currency")
+        UserRole.STUDENT -> listOf("🏫" to "Institute Info", "📋" to "Grading Policy", "🕘" to "Academic Calendar")
+        UserRole.PARENT -> listOf("🏫" to "Institute Info", "📋" to "Grading Policy", "🕘" to "Academic Calendar")
+    }
+
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -89,19 +122,20 @@ fun SettingsScreen(
                                 .background(Brush.horizontalGradient(listOf(Color(0xFF1F3F9E), Color(0xFF2367D8))), CircleShape)
                                 .padding(horizontal = 28.dp, vertical = 20.dp)
                         ) {
-                            Text("A", color = TextHigh, style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
+                            Text(initials, color = TextHigh, style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold)
                         }
-                        Text("Admin Sharma", color = TextHigh, style = MaterialTheme.typography.titleLarge)
-                        Text("admin@ims.edu  ·  Administrator", color = TextMuted)
+                        Text(currentUser.name, color = TextHigh, style = MaterialTheme.typography.titleLarge)
+                        Text(profileMeta, color = TextMuted)
+                        Text(roleLabel, color = Color(0xFF56D7C7), style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.SemiBold)
                     }
                 }
             }
 
             item {
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
-                    ProfileStat("8", "Modules", Modifier.weight(1f))
-                    ProfileStat("142", "Sessions", Modifier.weight(1f))
-                    ProfileStat("36", "Reports", Modifier.weight(1f))
+                    ProfileStat(roleStats[0].first, roleStats[0].second, Modifier.weight(1f))
+                    ProfileStat(roleStats[1].first, roleStats[1].second, Modifier.weight(1f))
+                    ProfileStat(roleStats[2].first, roleStats[2].second, Modifier.weight(1f))
                 }
             }
 
@@ -109,31 +143,20 @@ fun SettingsScreen(
                 Text("Account Settings", color = TextMuted, style = MaterialTheme.typography.titleMedium)
             }
 
-            item {
-                ProfileAction("👤", "Edit Profile")
-            }
-            item {
-                ProfileAction("🔒", "Change Password")
-            }
-            item {
-                ProfileAction("🌐", "Language & Region")
-            }
-            item {
-                ProfileAction("🔔", "Notifications")
+            accountActions.forEach { (icon, title) ->
+                item {
+                    ProfileAction(icon, title)
+                }
             }
 
             item {
                 Text("Institute Settings", color = TextMuted, style = MaterialTheme.typography.titleMedium)
             }
 
-            item {
-                ProfileAction("🏫", "Institute Info")
-            }
-            item {
-                ProfileAction("📋", "Grading System")
-            }
-            item {
-                ProfileAction("🕘", "Time Zone / Currency")
+            instituteActions.forEach { (icon, title) ->
+                item {
+                    ProfileAction(icon, title)
+                }
             }
 
             item {

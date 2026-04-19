@@ -64,8 +64,9 @@ fun ImsNavGraph(navController: NavHostController = rememberNavController()) {
         }
         composable(Screen.Attendance.route) {
             val user = AppSession.currentUser
-            if (user?.role == UserRole.ADMIN || user?.role == UserRole.TEACHER) {
+            if (user != null) {
                 AttendanceScreen(
+                    currentUser = user,
                     onBack = { navController.popBackStack() },
                     onOpenReport = { navController.navigate(Screen.AttendanceReport.route) },
                     onOpenHome = {
@@ -79,7 +80,7 @@ fun ImsNavGraph(navController: NavHostController = rememberNavController()) {
             } else {
                 AccessDeniedScreen(
                     title = "Attendance Access Restricted",
-                    message = "Only Admin and Teacher accounts can access attendance controls.",
+                    message = "Please login to view attendance.",
                     onBack = { navController.popBackStack() }
                 )
             }
@@ -109,6 +110,18 @@ fun ImsNavGraph(navController: NavHostController = rememberNavController()) {
             val user = AppSession.currentUser
             if (user?.role == UserRole.ADMIN || user?.role == UserRole.TEACHER) {
                 ExamsScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenHome = {
+                        navController.navigate(Screen.Dashboard.route) {
+                            launchSingleTop = true
+                        }
+                    },
+                    onOpenAttendance = { navController.navigate(Screen.Attendance.route) },
+                    onOpenProfile = { navController.navigate(Screen.Settings.route) }
+                )
+            } else if (user?.role == UserRole.STUDENT || user?.role == UserRole.PARENT) {
+                ResultsScreen(
+                    currentUser = user,
                     onBack = { navController.popBackStack() },
                     onOpenHome = {
                         navController.navigate(Screen.Dashboard.route) {
@@ -180,8 +193,9 @@ fun ImsNavGraph(navController: NavHostController = rememberNavController()) {
         }
         composable(Screen.Settings.route) {
             val user = AppSession.currentUser
-            if (user?.role == UserRole.ADMIN) {
+            if (user != null) {
                 SettingsScreen(
+                    currentUser = user,
                     onBack = { navController.popBackStack() },
                     onOpenHome = {
                         navController.navigate(Screen.Dashboard.route) {
@@ -200,7 +214,7 @@ fun ImsNavGraph(navController: NavHostController = rememberNavController()) {
             } else {
                 AccessDeniedScreen(
                     title = "Settings Access Restricted",
-                    message = "Only Admin account can access system settings.",
+                    message = "Please login to open profile and settings.",
                     onBack = { navController.popBackStack() }
                 )
             }

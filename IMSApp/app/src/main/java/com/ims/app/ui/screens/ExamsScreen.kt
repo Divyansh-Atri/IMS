@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -34,18 +35,20 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.rememberScrollState
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.ims.app.data.model.Exam
-import com.ims.app.data.model.ExamComponent
 import com.ims.app.ui.components.HiFiBottomTabBar
 import com.ims.app.ui.components.HiFiCard
 import com.ims.app.ui.components.HiFiPill
 import com.ims.app.ui.components.HiFiTopBar
+import com.ims.app.ui.components.DatePickerInputField
 import com.ims.app.ui.components.dismissKeyboardOnTap
 import com.ims.app.ui.theme.NightBackground
 import com.ims.app.ui.theme.NightSurfaceAlt
 import com.ims.app.ui.theme.TextHigh
 import com.ims.app.ui.theme.TextMuted
 import com.ims.app.ui.viewmodel.ExamsViewModel
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -61,6 +64,7 @@ fun ExamsScreen(
     var searchQuery by remember { mutableStateOf("") }
 
     BackHandler(enabled = showCreate.value) {
+        viewModel.cancelEditing()
         showCreate.value = false
     }
     BackHandler(enabled = !showCreate.value) {
@@ -70,18 +74,25 @@ fun ExamsScreen(
     Box(
         modifier = Modifier
             .background(NightBackground)
-            .fillMaxWidth()
+            .fillMaxSize()
     ) {
         LazyColumn(
             modifier = Modifier
-                .fillMaxWidth()
+                .fillMaxSize()
                 .padding(horizontal = 16.dp, vertical = 12.dp)
                 .dismissKeyboardOnTap(),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             item {
                 if (showCreate.value) {
-                    HiFiTopBar(title = "Create Exam", showBack = true, onBack = { showCreate.value = false })
+                    HiFiTopBar(
+                        title = if (viewModel.editingExamId == null) "Create Exam" else "Edit Exam",
+                        showBack = true,
+                        onBack = {
+                            viewModel.cancelEditing()
+                            showCreate.value = false
+                        }
+                    )
                 } else {
                     Box(
                         modifier = Modifier
@@ -140,22 +151,27 @@ fun ExamsScreen(
                     }
                 }
 
-                val fallbackExams = listOf(
-                    Exam("EX101", "Mid-Semester Exam", "CS Batch A", "2026-04-25", listOf(ExamComponent("Theory", 100, 100))),
-                    Exam("EX102", "Unit Test - Maths", "All Batches", "2026-05-02", listOf(ExamComponent("Maths", 50, 100))),
-                    Exam("EX103", "Final - Physics", "CS + EC", "2026-05-10", listOf(ExamComponent("Physics", 100, 100))),
-                    Exam("EX104", "Lab Practical", "CS Batch B", "2026-03-18", listOf(ExamComponent("Lab", 30, 100)))
-                )
+                val sourceExams = viewModel.exams
+                val today = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
 
-                val sourceExams = if (viewModel.exams.isEmpty()) fallbackExams else viewModel.exams
                 val filteredExams = sourceExams.filter { exam ->
-                    exam.title.contains(searchQuery, ignoreCase = true) ||
+                    val matchesQuery = exam.title.contains(searchQuery, ignoreCase = true) ||
                         exam.type.contains(searchQuery, ignoreCase = true)
+                    val status = examStatus(exam.date, today)
+                    val matchesFilter = when (selectedFilter.value) {
+                        "All" -> true
+                        else -> selectedFilter.value.equals(status, ignoreCase = true)
+                    }
+                    matchesQuery && matchesFilter
                 }
 
                 items(filteredExams, key = { it.id }) { exam ->
-                    val badgeLabel = if (exam.date >= "2026-04-01") "Upcoming" else "Completed"
-                    val badgeColor = if (badgeLabel == "Upcoming") Color(0xFFF3C845) else Color(0xFF3FD090)
+                    val badgeLabel = examStatus(exam.date, today)
+                    val badgeColor = when (badgeLabel) {
+                        "Upcoming" -> Color(0xFFF3C845)
+                        "Ongoing" -> Color(0xFF59BDF5)
+                        else -> Color(0xFF3FD090)
+                    }
                     HiFiCard(shape = RoundedCornerShape(16.dp)) {
                         Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
@@ -171,45 +187,91 @@ fun ExamsScreen(
                                     viewModel.selectExam(exam.id)
                                     viewModel.publishResults()
                                 }
-                                ActionPill("Edit", Modifier.weight(1f)) { showCreate.value = true }
+                                ActionPill("Edit", Modifier.weight(1f)) {
+                                    viewModel.startEditingExam(exam.id)
+                                    showCreate.value = true
+                                }
                             }
                         }
                     }
                 }
             } else {
                 item {
-                    CreateField("Exam Title", viewModel.title) { viewModel.title = it }
+                    CreateField(
+                        label = "Exam Title",
+                        value = viewModel.title,
+                        onValueChange = { viewModel.title = it },
+                        readOnly = viewModel.editingExamId != null
+                    )
                 }
                 item {
-                    CreateField("Exam Type", viewModel.type) { viewModel.type = it }
+                    CreateField(
+                        label = "Exam Type",
+                        value = viewModel.type,
+                        onValueChange = { viewModel.type = it }
+                    )
                 }
                 item {
-                    CreateField("Batches", "CS-A, CS-B") {}
+                    CreateField(
+                        label = "Batches",
+                        value = "CS-A, CS-B",
+                        onValueChange = {}
+                    )
                 }
                 item {
-                    CreateField("Subjects", viewModel.componentName) { viewModel.componentName = it }
+                    CreateField(
+                        label = "Subjects",
+                        value = viewModel.componentName,
+                        onValueChange = { viewModel.componentName = it }
+                    )
                 }
                 item {
-                    CreateField("Exam Date", viewModel.date) { viewModel.date = it }
+                    DatePickerInputField(
+                        value = viewModel.date,
+                        label = "Exam Date",
+                        onDateSelected = { viewModel.date = it },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(14.dp),
+                        focusedContainerColor = NightSurfaceAlt,
+                        unfocusedContainerColor = NightSurfaceAlt,
+                        focusedBorderColor = Color.Transparent,
+                        unfocusedBorderColor = Color.Transparent,
+                        focusedTextColor = TextHigh,
+                        unfocusedTextColor = TextHigh
+                    )
                 }
                 item {
-                    CreateField("Total Marks", viewModel.componentMaxMarks) { viewModel.componentMaxMarks = it }
+                    CreateField(
+                        label = "Total Marks",
+                        value = viewModel.componentMaxMarks,
+                        onValueChange = { viewModel.componentMaxMarks = it }
+                    )
                 }
                 item {
-                    CreateField("Pass Marks", viewModel.componentWeightage) { viewModel.componentWeightage = it }
+                    CreateField(
+                        label = "Weightage (%)",
+                        value = viewModel.componentWeightage,
+                        onValueChange = { viewModel.componentWeightage = it }
+                    )
                 }
                 item {
-                    CreateField("Duration", "3 hours") {}
+                    CreateField(
+                        label = "Duration",
+                        value = "3 hours",
+                        onValueChange = {}
+                    )
                 }
                 item {
                     Button(onClick = {
                         if (viewModel.componentName.isNotBlank() && viewModel.componentMaxMarks.isNotBlank() && viewModel.componentWeightage.isNotBlank()) {
                             viewModel.addComponent()
                         }
-                        viewModel.createExam()
-                        showCreate.value = false
+                        val saved = viewModel.saveExamDraft()
+                        if (saved) {
+                            showCreate.value = false
+                        }
                     }, modifier = Modifier.fillMaxWidth()) {
-                        Text("Create Exam", color = TextHigh)
+                        Text(if (viewModel.editingExamId == null) "Create Exam" else "Save Changes", color = TextHigh)
                     }
                 }
             }
@@ -238,6 +300,14 @@ fun ExamsScreen(
     }
 }
 
+private fun examStatus(examDate: String, today: String): String {
+    return when {
+        examDate > today -> "Upcoming"
+        examDate < today -> "Done"
+        else -> "Ongoing"
+    }
+}
+
 @Composable
 private fun ActionPill(text: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
     Box(
@@ -252,12 +322,18 @@ private fun ActionPill(text: String, modifier: Modifier = Modifier, onClick: () 
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun CreateField(label: String, value: String, onValueChange: (String) -> Unit) {
+private fun CreateField(
+    label: String,
+    value: String,
+    onValueChange: (String) -> Unit,
+    readOnly: Boolean = false
+) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Text(label, color = TextMuted, fontWeight = FontWeight.SemiBold)
         OutlinedTextField(
             value = value,
             onValueChange = onValueChange,
+            readOnly = readOnly,
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(14.dp),
             colors = OutlinedTextFieldDefaults.colors(

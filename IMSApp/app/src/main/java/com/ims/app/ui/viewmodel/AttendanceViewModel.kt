@@ -6,6 +6,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import com.ims.app.data.model.AttendanceEntry
 import com.ims.app.data.model.AttendanceStatus
+import com.ims.app.data.model.SubjectAttendanceSummary
 import com.ims.app.data.repository.FakeImsRepository
 
 class AttendanceViewModel(
@@ -37,8 +38,14 @@ class AttendanceViewModel(
         repository.updateAttendanceSheet(entries)
     }
 
-    fun saveAttendance() {
-        saveMessage = repository.saveAttendance(entries)
+    fun saveAttendance(subject: String = "DSA") {
+        saveMessage = repository.saveAttendance(entries, subject)
+    }
+
+    fun getSubjectAttendanceForRoll(rollNo: String?, subjects: List<String>): List<SubjectAttendanceSummary> {
+        if (rollNo.isNullOrBlank()) return emptyList()
+        val student = repository.getStudents().firstOrNull { it.rollNo == rollNo } ?: return emptyList()
+        return repository.getSubjectAttendanceForStudent(student.id, subjects)
     }
 
     fun refreshFromRepository() {
