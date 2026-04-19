@@ -1,5 +1,10 @@
 package com.ims.app.data.model
 
+import com.google.firebase.firestore.DocumentId
+import com.google.firebase.firestore.IgnoreExtraProperties
+import kotlinx.serialization.Serializable
+
+@Serializable
 enum class UserRole {
     ADMIN,
     TEACHER,
@@ -7,44 +12,77 @@ enum class UserRole {
     PARENT
 }
 
+@Serializable
+@IgnoreExtraProperties
+data class AppUser(
+    @DocumentId
+    val id: String = "",
+    val uid: String = "",
+    val email: String = "",
+    val displayName: String = "",
+    val role: String = "STUDENT",
+    val rollNo: String? = null,
+    val phone: String? = null,
+    val photoUrl: String? = null,
+    val active: Boolean = true,
+    val createdAt: Long = 0L
+)
+
+@Serializable
+@IgnoreExtraProperties
 data class Student(
-    val id: String,
+    @DocumentId
+    val id: String = "",
     val name: String,
     val rollNo: String
 )
 
+@Serializable
 enum class AttendanceStatus {
     PRESENT,
     ABSENT,
     LEAVE
 }
 
+@Serializable
+@IgnoreExtraProperties
 data class AttendanceEntry(
+    @DocumentId
+    val id: String = "",
     val student: Student,
     val status: AttendanceStatus = AttendanceStatus.PRESENT,
     val remarks: String = ""
 )
 
+@Serializable
+@IgnoreExtraProperties
 data class ExamComponent(
     val name: String,
     val maxMarks: Int,
     val weightage: Int
 )
 
+@Serializable
+@IgnoreExtraProperties
 data class Exam(
-    val id: String,
+    @DocumentId
+    val id: String = "",
     val title: String,
     val type: String,
     val date: String,
     val components: List<ExamComponent> = emptyList()
 )
 
+@Serializable
+@IgnoreExtraProperties
 data class GradeRange(
     val minPercent: Int,
     val maxPercent: Int,
     val grade: String
 )
 
+@Serializable
+@IgnoreExtraProperties
 data class ComponentResult(
     val componentName: String,
     val obtainedMarks: Int,
@@ -52,7 +90,11 @@ data class ComponentResult(
     val weightage: Int
 )
 
+@Serializable
+@IgnoreExtraProperties
 data class Result(
+    @DocumentId
+    val id: String = "",
     val examId: String,
     val examTitle: String,
     val student: Student,
@@ -63,14 +105,18 @@ data class Result(
     val componentResults: List<ComponentResult>
 )
 
+@Serializable
 enum class NoticePriority {
     HIGH,
     MEDIUM,
     LOW
 }
 
+@Serializable
+@IgnoreExtraProperties
 data class Notice(
-    val id: String,
+    @DocumentId
+    val id: String = "",
     val title: String,
     val description: String,
     val postedBy: String,
@@ -79,14 +125,19 @@ data class Notice(
     val postedOn: String
 )
 
+@Serializable
+@IgnoreExtraProperties
 enum class LeaveRequestStatus {
     PENDING,
     APPROVED,
     REJECTED
 }
 
+@Serializable
+@IgnoreExtraProperties
 data class LeaveRequest(
-    val id: String,
+    @DocumentId
+    val id: String = "",
     val student: Student,
     val fromDate: String,
     val toDate: String,

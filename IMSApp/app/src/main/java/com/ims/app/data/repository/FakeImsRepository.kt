@@ -1,8 +1,9 @@
 package com.ims.app.data.repository
 
 import com.google.android.gms.tasks.Tasks
-import com.google.firebase.database.DatabaseReference
-import com.google.firebase.database.FirebaseDatabase
+import com.google.firebase.firestore.DocumentReference
+import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.ListenerRegistration
 import com.google.gson.Gson
 import com.ims.app.data.model.AttendanceEntry
 import com.ims.app.data.model.AttendanceStatus
@@ -22,10 +23,10 @@ import java.util.concurrent.TimeUnit
 
 class FakeImsRepository {
     private val gson = Gson()
-    private val firebasePayloadRef: DatabaseReference? = if (FirebaseRuntime.isConfigured) {
-        FirebaseDatabase.getInstance().reference
-            .child("ims_state")
-            .child("payload")
+    private val firebasePayloadRef: DocumentReference? = if (FirebaseRuntime.isConfigured) {
+        FirebaseFirestore.getInstance()
+            .collection("ims_state")
+            .document("payload")
     } else {
         null
     }
@@ -112,9 +113,12 @@ class FakeImsRepository {
         private val stateLock = Any()
         @Volatile
         private var hydratedOnce = false
+        @Volatile
+        private var firestoreListener: ListenerRegistration? = null
     }
 
     init {
+        registerFirestoreListener()
         hydrateStateFromFirebaseIfNeeded()
 
         if (InMemoryState.notices.isEmpty()) {
@@ -142,6 +146,40 @@ class FakeImsRepository {
         }
     }
 
+    private fun registerFirestoreListener() {
+        if (!FirebaseRuntime.isConfigured || firebasePayloadRef == null || firestoreListener != null) return
+
+        synchronized(stateLock) {
+            if (firestoreListener != null || firebasePayloadRef == null) return
+
+            firestoreListener = firebasePayloadRef.addSnapshotListener { snapshot, _ ->
+                val payload = snapshot?.getString("payload") ?: return@addSnapshotListener
+                val parsed = runCatching { gson.fromJson(payload, PersistedState::class.java) }.getOrNull() ?: return@addSnapshotListener
+                applyPersistedState(parsed)
+            }
+        }
+    }
+
+    private fun applyPersistedState(parsed: PersistedState) {
+        synchronized(stateLock) {
+            InMemoryState.attendanceSheet = parsed.attendanceSheet
+            InMemoryState.exams.clear()
+            InMemoryState.exams += parsed.exams
+
+            InMemoryState.gradeRangesByExamId.clear()
+            InMemoryState.gradeRangesByExamId.putAll(parsed.gradeRangesByExamId)
+
+            InMemoryState.publishedResultsByExamId.clear()
+            InMemoryState.publishedResultsByExamId.putAll(parsed.publishedResultsByExamId)
+
+            InMemoryState.notices.clear()
+            InMemoryState.notices += parsed.notices
+
+            InMemoryState.leaveRequests.clear()
+            InMemoryState.leaveRequests += parsed.leaveRequests
+        }
+    }
+
     private fun hydrateStateFromFirebaseIfNeeded() {
         if (!FirebaseRuntime.isConfigured || firebasePayloadRef == null || hydratedOnce) return
         val payloadRef = firebasePayloadRef
@@ -151,27 +189,13 @@ class FakeImsRepository {
 
             val payload = runCatching {
                 val snapshot = Tasks.await(payloadRef.get(), 1200, TimeUnit.MILLISECONDS)
-                snapshot.getValue(String::class.java)
+                snapshot.getString("payload")
             }.getOrNull()
 
             if (!payload.isNullOrBlank()) {
                 val parsed = runCatching { gson.fromJson(payload, PersistedState::class.java) }.getOrNull()
                 if (parsed != null) {
-                    InMemoryState.attendanceSheet = parsed.attendanceSheet
-                    InMemoryState.exams.clear()
-                    InMemoryState.exams += parsed.exams
-
-                    InMemoryState.gradeRangesByExamId.clear()
-                    InMemoryState.gradeRangesByExamId.putAll(parsed.gradeRangesByExamId)
-
-                    InMemoryState.publishedResultsByExamId.clear()
-                    InMemoryState.publishedResultsByExamId.putAll(parsed.publishedResultsByExamId)
-
-                    InMemoryState.notices.clear()
-                    InMemoryState.notices += parsed.notices
-
-                    InMemoryState.leaveRequests.clear()
-                    InMemoryState.leaveRequests += parsed.leaveRequests
+                    applyPersistedState(parsed)
                 }
             }
 
@@ -189,7 +213,10 @@ class FakeImsRepository {
                 notices = InMemoryState.notices.toList(),
                 leaveRequests = InMemoryState.leaveRequests.toList()
             )
-            firebasePayloadRef?.setValue(gson.toJson(snapshot))
+            runCatching {
+                val payload = gson.toJson(snapshot)
+                Tasks.await(firebasePayloadRef?.set(mapOf("payload" to payload)), 1200, TimeUnit.MILLISECONDS)
+            }
         }
     }
 
@@ -342,7 +369,7 @@ class FakeImsRepository {
 
     fun storageSummary(): String {
         return if (FirebaseRuntime.isConfigured) {
-            "Firebase Realtime Database is configured. Mutable app data is synced to ims_state/payload."
+            "Firebase Firestore is configured with local persistence. Mutable app data is synced to ims_state/payload and kept on device cache."
         } else {
             "Firebase is not configured yet. Add app/google-services.json to enable cloud persistence."
         }
