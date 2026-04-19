@@ -1,5 +1,6 @@
 package com.ims.app.data.repository
 
+import android.content.Context
 import com.google.android.gms.tasks.Tasks
 import com.google.firebase.firestore.DocumentReference
 import com.google.firebase.firestore.FirebaseFirestore
@@ -23,6 +24,11 @@ import java.util.concurrent.TimeUnit
 
 class FakeImsRepository {
     private val gson = Gson()
+
+    private val localPrefs by lazy {
+        FirebaseRuntime.appContext?.getSharedPreferences(LOCAL_PREFS_NAME, Context.MODE_PRIVATE)
+    }
+
     private val firebasePayloadRef: DocumentReference? = if (FirebaseRuntime.isConfigured) {
         FirebaseFirestore.getInstance()
             .collection("ims_state")
@@ -110,6 +116,8 @@ class FakeImsRepository {
     )
 
     companion object {
+        private const val LOCAL_PREFS_NAME = "ims_state_cache"
+        private const val LOCAL_PAYLOAD_KEY = "payload"
         private val stateLock = Any()
         @Volatile
         private var hydratedOnce = false
@@ -181,16 +189,28 @@ class FakeImsRepository {
     }
 
     private fun hydrateStateFromFirebaseIfNeeded() {
-        if (!FirebaseRuntime.isConfigured || firebasePayloadRef == null || hydratedOnce) return
+        if (hydratedOnce) return
         val payloadRef = firebasePayloadRef
 
         synchronized(stateLock) {
             if (hydratedOnce) return
 
-            val payload = runCatching {
-                val snapshot = Tasks.await(payloadRef.get(), 1200, TimeUnit.MILLISECONDS)
-                snapshot.getString("payload")
-            }.getOrNull()
+            val localPayload = localPrefs?.getString(LOCAL_PAYLOAD_KEY, null)
+            if (!localPayload.isNullOrBlank()) {
+                val parsedLocal = runCatching { gson.fromJson(localPayload, PersistedState::class.java) }.getOrNull()
+                if (parsedLocal != null) {
+                    applyPersistedState(parsedLocal)
+                }
+            }
+
+            val payload = if (FirebaseRuntime.isConfigured && payloadRef != null) {
+                runCatching {
+                    val snapshot = Tasks.await(payloadRef.get(), 1200, TimeUnit.MILLISECONDS)
+                    snapshot.getString("payload")
+                }.getOrNull()
+            } else {
+                null
+            }
 
             if (!payload.isNullOrBlank()) {
                 val parsed = runCatching { gson.fromJson(payload, PersistedState::class.java) }.getOrNull()
@@ -215,7 +235,10 @@ class FakeImsRepository {
             )
             runCatching {
                 val payload = gson.toJson(snapshot)
-                Tasks.await(firebasePayloadRef?.set(mapOf("payload" to payload)), 1200, TimeUnit.MILLISECONDS)
+                localPrefs?.edit()?.putString(LOCAL_PAYLOAD_KEY, payload)?.apply()
+                firebasePayloadRef?.let { ref ->
+                    Tasks.await(ref.set(mapOf("payload" to payload)), 1200, TimeUnit.MILLISECONDS)
+                }
             }
         }
     }
@@ -244,7 +267,11 @@ class FakeImsRepository {
 
     fun createAttendanceSheet(): List<AttendanceEntry> {
         val existing = InMemoryState.attendanceSheet
-        if (existing != null) return existing
+        if (existing != null) {
+            val normalized = normalizeAttendanceEntries(existing)
+            InMemoryState.attendanceSheet = normalized
+            return normalized
+        }
 
         val initialized = students.map { AttendanceEntry(student = it) }
         InMemoryState.attendanceSheet = initialized
@@ -253,17 +280,38 @@ class FakeImsRepository {
     }
 
     fun updateAttendanceSheet(entries: List<AttendanceEntry>) {
-        InMemoryState.attendanceSheet = entries
+        InMemoryState.attendanceSheet = normalizeAttendanceEntries(entries)
         persistState()
     }
 
-    fun getAttendanceSheet(): List<AttendanceEntry> = InMemoryState.attendanceSheet ?: createAttendanceSheet()
+    fun getAttendanceSheet(): List<AttendanceEntry> {
+        val current = InMemoryState.attendanceSheet ?: return createAttendanceSheet()
+        val normalized = normalizeAttendanceEntries(current)
+        if (normalized.size != current.size || normalized != current) {
+            InMemoryState.attendanceSheet = normalized
+            persistState()
+        }
+        return normalized
+    }
 
     fun saveAttendance(entries: List<AttendanceEntry>): String {
-        InMemoryState.attendanceSheet = entries
+        val normalized = normalizeAttendanceEntries(entries)
+        InMemoryState.attendanceSheet = normalized
         persistState()
-        val absentCount = entries.count { it.status == AttendanceStatus.ABSENT }
-        return "Attendance saved (${entries.size} students, $absentCount absent)."
+        val absentCount = normalized.count { it.status == AttendanceStatus.ABSENT }
+        return "Attendance saved (${normalized.size} students, $absentCount absent)."
+    }
+
+    private fun normalizeAttendanceEntries(entries: List<AttendanceEntry>): List<AttendanceEntry> {
+        val byStudentId = entries.associateBy { it.student.id }
+        return students.map { student ->
+            val existing = byStudentId[student.id]
+            if (existing != null) {
+                existing.copy(student = student)
+            } else {
+                AttendanceEntry(student = student)
+            }
+        }
     }
 
     fun createExam(title: String, type: String, date: String, components: List<ExamComponent>): Exam {

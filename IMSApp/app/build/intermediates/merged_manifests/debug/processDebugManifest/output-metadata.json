@@ -4,7 +4,7 @@
     "type": "MERGED_MANIFESTS",
     "kind": "Directory"
   },
-  "applicationId": "com.ims.app",
+  "applicationId": "IMS.assignment",
   "variantName": "debug",
   "elements": [
     {

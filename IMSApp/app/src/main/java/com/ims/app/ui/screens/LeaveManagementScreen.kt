@@ -1,5 +1,6 @@
 package com.ims.app.ui.screens
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -17,15 +18,17 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ims.app.data.model.LeaveRequestStatus
 import com.ims.app.ui.components.DatePickerInputField
+import com.ims.app.ui.components.HiFiTopBar
 import com.ims.app.ui.components.dismissKeyboardOnTap
 import com.ims.app.ui.session.SessionUser
 import com.ims.app.ui.viewmodel.LeaveManagementViewModel
@@ -44,7 +47,7 @@ fun LeaveManagementScreen(
     val canReview = viewModel.canReview(currentUser.role)
 
     Scaffold(
-        topBar = { TopAppBar(title = { Text("Leave Management") }) }
+        topBar = { HiFiTopBar(title = "Leave Management", showBack = true, onBack = onBack) }
     ) { innerPadding ->
         LazyColumn(
             modifier = Modifier
@@ -58,10 +61,20 @@ fun LeaveManagementScreen(
                 item {
                     Card(
                         modifier = Modifier.fillMaxWidth(),
-                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.07f))
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
                     ) {
                         Column(
-                            modifier = Modifier.padding(12.dp),
+                            modifier = Modifier
+                                .background(
+                                    Brush.horizontalGradient(
+                                        listOf(
+                                            MaterialTheme.colorScheme.primary.copy(alpha = 0.30f),
+                                            MaterialTheme.colorScheme.secondary.copy(alpha = 0.18f),
+                                            Color.Transparent
+                                        )
+                                    )
+                                )
+                                .padding(12.dp),
                             verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             Text("Submit Leave Request", fontWeight = FontWeight.SemiBold)
@@ -98,7 +111,7 @@ fun LeaveManagementScreen(
                 item {
                     Card(
                         modifier = Modifier.fillMaxWidth(),
-                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondary.copy(alpha = 0.12f))
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiary.copy(alpha = 0.12f))
                     ) {
                         Text(
                             viewModel.message,
@@ -112,7 +125,7 @@ fun LeaveManagementScreen(
             items(viewModel.requests, key = { it.id }) { request ->
                 Card(
                     modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
                 ) {
                     Column(
                         modifier = Modifier.padding(12.dp),
@@ -155,7 +168,7 @@ fun LeaveManagementScreen(
             }
 
             item {
-                Button(onClick = onBack, modifier = Modifier.fillMaxWidth()) {
+                OutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) {
                     Text("Back to Dashboard")
                 }
             }

@@ -1,12 +1,17 @@
 package com.ims.app
 
+import android.graphics.Color as AndroidColor
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.lifecycleScope
+import androidx.core.view.WindowCompat
 import com.ims.app.navigation.ImsNavGraph
 import com.ims.app.ui.theme.IMSAppTheme
 import kotlinx.coroutines.Dispatchers
@@ -17,10 +22,28 @@ import java.net.URL
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        window.statusBarColor = AndroidColor.parseColor("#0A0B12")
+        window.navigationBarColor = AndroidColor.parseColor("#0A0B12")
+        WindowCompat.getInsetsController(window, window.decorView).apply {
+            isAppearanceLightStatusBars = false
+            isAppearanceLightNavigationBars = false
+        }
         sendAppIdentifierIfPresent()
         setContent {
             IMSAppTheme {
-                Surface(modifier = Modifier.fillMaxSize()) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(
+                            brush = Brush.verticalGradient(
+                                colors = listOf(
+                                    Color(0xFF0A0B12),
+                                    Color(0xFF090A16),
+                                    Color(0xFF06070B)
+                                )
+                            )
+                        )
+                ) {
                     ImsNavGraph()
                 }
             }

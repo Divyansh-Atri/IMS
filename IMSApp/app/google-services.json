@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "865436664314",
+    "project_id": "dass-a3",
+    "storage_bucket": "dass-a3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:865436664314:android:5c73289a4efbf1807c2443",
+        "android_client_info": {
+          "package_name": "IMS.assignment"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDA-Q_aSveLCAhfGZ1H82BbT0kxfMw3whM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,34 +1,48 @@
 package com.ims.app.ui.screens
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.unit.dp
 import com.ims.app.data.model.UserRole
 import com.ims.app.data.repository.FakeImsRepository
+import com.ims.app.ui.components.HiFiCard
 import com.ims.app.ui.components.dismissKeyboardOnTap
 import com.ims.app.ui.session.AppSession
 import com.ims.app.ui.session.SessionUser
+import com.ims.app.ui.theme.NightBackground
+import com.ims.app.ui.theme.NightSurfaceAlt
+import com.ims.app.ui.theme.TextHigh
+import com.ims.app.ui.theme.TextMuted
 
 @Composable
 fun RoleLoginScreen(
@@ -43,175 +57,262 @@ fun RoleLoginScreen(
     var password by remember { mutableStateOf("") }
     var message by remember { mutableStateOf("") }
 
-    LazyColumn(
+    LaunchedEffect(selectedRole) {
+        if (selectedRole == UserRole.STUDENT) {
+            username = name
+            password = rollNo
+        }
+    }
+
+    Box(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp)
-            .dismissKeyboardOnTap(),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+            .background(NightBackground)
+            .background(
+                Brush.verticalGradient(
+                    colors = listOf(
+                        Color(0xFF4D83FB).copy(alpha = 0.24f),
+                        Color.Transparent,
+                        Color.Transparent
+                    )
+                )
+            )
+            .dismissKeyboardOnTap()
     ) {
-        item {
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.10f))
-            ) {
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = 16.dp, vertical = 18.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            item {
+                Text("9:41", color = TextHigh, style = MaterialTheme.typography.bodySmall)
+            }
+
+            item {
                 Column(
-                    modifier = Modifier.padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    Text("Select Role", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                    Row(
-                        modifier = Modifier.horizontalScroll(rememberScrollState()),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    Box(
+                        modifier = Modifier
+                            .background(Brush.horizontalGradient(listOf(Color(0xFF1F3F9E), Color(0xFF2367D8))), RoundedCornerShape(28.dp))
+                            .padding(horizontal = 22.dp, vertical = 20.dp)
                     ) {
-                        UserRole.entries.forEach { role ->
-                            FilterChip(
-                                selected = selectedRole == role,
-                                onClick = {
-                                    selectedRole = role
-                                    message = ""
+                        Text("IMS", color = TextHigh, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                    }
+                    Text("Institute Management System", color = TextMuted)
+                }
+            }
+
+            item {
+                HiFiCard {
+                    Column(
+                        modifier = Modifier.padding(22.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Text("Welcome Back", style = MaterialTheme.typography.headlineLarge, color = TextHigh)
+                        Text("Sign in to continue", color = TextMuted)
+
+                        if (selectedRole == UserRole.STUDENT) {
+                            Text("Student Name", color = TextMuted)
+                            OutlinedTextField(
+                                value = name,
+                                onValueChange = {
+                                    name = it
+                                    username = it
                                 },
-                                label = { Text(role.name) }
+                                placeholder = { Text("student name") },
+                                modifier = Modifier.fillMaxWidth(),
+                                singleLine = true,
+                                shape = RoundedCornerShape(14.dp),
+                                colors = OutlinedTextFieldDefaults.colors(
+                                    focusedContainerColor = NightSurfaceAlt,
+                                    unfocusedContainerColor = NightSurfaceAlt,
+                                    focusedTextColor = TextHigh,
+                                    unfocusedTextColor = TextHigh
+                                )
+                            )
+
+                            Text("Roll Number", color = TextMuted)
+                            OutlinedTextField(
+                                value = rollNo,
+                                onValueChange = {
+                                    rollNo = it
+                                    password = it
+                                },
+                                placeholder = { Text("roll no") },
+                                modifier = Modifier.fillMaxWidth(),
+                                singleLine = true,
+                                shape = RoundedCornerShape(14.dp),
+                                colors = OutlinedTextFieldDefaults.colors(
+                                    focusedContainerColor = NightSurfaceAlt,
+                                    unfocusedContainerColor = NightSurfaceAlt,
+                                    focusedTextColor = TextHigh,
+                                    unfocusedTextColor = TextHigh
+                                )
+                            )
+                        } else {
+                            Text("Email Address", color = TextMuted)
+                            OutlinedTextField(
+                                value = username,
+                                onValueChange = { username = it },
+                                placeholder = { Text("admin@ims.edu") },
+                                modifier = Modifier.fillMaxWidth(),
+                                singleLine = true,
+                                shape = RoundedCornerShape(14.dp),
+                                colors = OutlinedTextFieldDefaults.colors(
+                                    focusedContainerColor = NightSurfaceAlt,
+                                    unfocusedContainerColor = NightSurfaceAlt,
+                                    focusedTextColor = TextHigh,
+                                    unfocusedTextColor = TextHigh
+                                )
+                            )
+
+                            Text("Password", color = TextMuted)
+                            OutlinedTextField(
+                                value = password,
+                                onValueChange = { password = it },
+                                placeholder = { Text("••••••••") },
+                                modifier = Modifier.fillMaxWidth(),
+                                singleLine = true,
+                                visualTransformation = PasswordVisualTransformation(),
+                                shape = RoundedCornerShape(14.dp),
+                                colors = OutlinedTextFieldDefaults.colors(
+                                    focusedContainerColor = NightSurfaceAlt,
+                                    unfocusedContainerColor = NightSurfaceAlt,
+                                    focusedTextColor = TextHigh,
+                                    unfocusedTextColor = TextHigh
+                                )
                             )
                         }
-                    }
-                }
-            }
-        }
 
-        if (selectedRole == UserRole.STUDENT) {
-            item {
-                OutlinedTextField(
-                    value = name,
-                    onValueChange = { name = it },
-                    label = { Text("Student Name") },
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true
-                )
-            }
-            item {
-                OutlinedTextField(
-                    value = rollNo,
-                    onValueChange = { rollNo = it },
-                    label = { Text("Roll Number") },
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true
-                )
-            }
-        } else {
-            item {
-                OutlinedTextField(
-                    value = username,
-                    onValueChange = { username = it },
-                    label = { Text("Username") },
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true
-                )
-            }
-            item {
-                OutlinedTextField(
-                    value = password,
-                    onValueChange = { password = it },
-                    label = { Text("Password") },
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true
-                )
-            }
-        }
-
-        item {
-            Text(
-                text = when (selectedRole) {
-                    UserRole.ADMIN -> "Admin demo: username admin, password admin123"
-                    UserRole.TEACHER -> "Teacher demo: teacher1 ... teacher10, password same as username"
-                    UserRole.STUDENT -> "Student demo: enter exact student name and roll number"
-                    UserRole.PARENT -> repository.getParentLoginHint()
-                },
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-        }
-
-        if (selectedRole == UserRole.PARENT) {
-            item {
-                val preview = repository.getParentCredentialsPreview().joinToString("\n")
-                Text(
-                    text = if (preview.isBlank()) "No parent mappings available." else preview,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-        }
-
-        item {
-            Button(
-                onClick = {
-                    when (selectedRole) {
-                        UserRole.ADMIN -> {
-                            if (username.trim().lowercase() == "admin" && password == "admin123") {
-                                AppSession.currentUser = SessionUser(role = UserRole.ADMIN, name = "Administrator", username = "admin")
-                                onLoginSuccess()
-                            } else {
-                                message = "Invalid admin credentials."
-                            }
-                        }
-
-                        UserRole.TEACHER -> {
-                            val normalized = username.trim().lowercase()
-                            val teacherRegex = Regex("teacher(10|[1-9])")
-                            if (teacherRegex.matches(normalized) && password.trim().lowercase() == normalized) {
-                                AppSession.currentUser = SessionUser(role = UserRole.TEACHER, name = normalized.replaceFirstChar { it.uppercase() }, username = normalized)
-                                onLoginSuccess()
-                            } else {
-                                message = "Use teacher1 to teacher10 with password same as username."
-                            }
-                        }
-
-                        UserRole.STUDENT -> {
-                            val found = repository.findStudentByNameAndRoll(name = name, rollNo = rollNo)
-                            if (found != null) {
-                                AppSession.currentUser = SessionUser(role = UserRole.STUDENT, name = found.name, rollNo = found.rollNo)
-                                onLoginSuccess()
-                            } else {
-                                message = "Student not found. Check name and roll number."
-                            }
-                        }
-
-                        UserRole.PARENT -> {
-                            if (repository.isParentCredentialValid(username, password)) {
-                                val parentUsername = username.trim().lowercase()
-                                val ward = repository.getParentMappedStudent(parentUsername)
-                                if (ward != null) {
-                                    AppSession.currentUser = SessionUser(
-                                        role = UserRole.PARENT,
-                                        name = "Parent of ${ward.name}",
-                                        rollNo = ward.rollNo,
-                                        username = parentUsername
-                                    )
-                                    onLoginSuccess()
-                                } else {
-                                    message = "No ward is mapped to this parent account."
+                        Text("Role", color = TextMuted)
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                            UserRole.entries.forEach { role ->
+                                val selected = selectedRole == role
+                                Box(
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .background(
+                                            if (selected) Color(0xFF2159C9) else NightSurfaceAlt,
+                                            RoundedCornerShape(12.dp)
+                                        )
+                                        .padding(vertical = 10.dp)
+                                        .clickable {
+                                            selectedRole = role
+                                            message = ""
+                                        }
+                                ) {
+                                    Text(role.name.lowercase().replaceFirstChar { it.uppercase() }, color = if (selected) TextHigh else TextMuted, modifier = Modifier.align(androidx.compose.ui.Alignment.Center))
                                 }
-                            } else {
-                                message = "Use parent1 to parent10 with password same as username."
                             }
                         }
-                    }
-                },
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text("Continue")
-            }
-        }
 
-        if (message.isNotBlank()) {
-            item {
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondary.copy(alpha = 0.12f))
-                ) {
-                    Text(message, modifier = Modifier.padding(12.dp))
+                        Button(
+                            onClick = {
+                                when (selectedRole) {
+                                    UserRole.ADMIN -> {
+                                        if (username.trim().lowercase() == "admin" && password == "admin123") {
+                                            AppSession.currentUser = SessionUser(role = UserRole.ADMIN, name = "Administrator", username = "admin")
+                                            onLoginSuccess()
+                                        } else {
+                                            message = "Invalid admin credentials."
+                                        }
+                                    }
+
+                                    UserRole.TEACHER -> {
+                                        val normalized = username.trim().lowercase()
+                                        val teacherRegex = Regex("teacher(10|[1-9])")
+                                        if (teacherRegex.matches(normalized) && password.trim().lowercase() == normalized) {
+                                            AppSession.currentUser = SessionUser(role = UserRole.TEACHER, name = normalized.replaceFirstChar { it.uppercase() }, username = normalized)
+                                            onLoginSuccess()
+                                        } else {
+                                            message = "Use teacher1 to teacher10 with password same as username."
+                                        }
+                                    }
+
+                                    UserRole.STUDENT -> {
+                                        val found = repository.findStudentByNameAndRoll(name = name, rollNo = rollNo)
+                                        if (found != null) {
+                                            AppSession.currentUser = SessionUser(role = UserRole.STUDENT, name = found.name, rollNo = found.rollNo)
+                                            onLoginSuccess()
+                                        } else {
+                                            message = "Student not found. Check name and roll number."
+                                        }
+                                    }
+
+                                    UserRole.PARENT -> {
+                                        if (repository.isParentCredentialValid(username, password)) {
+                                            val parentUsername = username.trim().lowercase()
+                                            val ward = repository.getParentMappedStudent(parentUsername)
+                                            if (ward != null) {
+                                                AppSession.currentUser = SessionUser(
+                                                    role = UserRole.PARENT,
+                                                    name = "Parent of ${ward.name}",
+                                                    rollNo = ward.rollNo,
+                                                    username = parentUsername
+                                                )
+                                                onLoginSuccess()
+                                            } else {
+                                                message = "No ward is mapped to this parent account."
+                                            }
+                                        } else {
+                                            message = "Use parent1 to parent10 with password same as username."
+                                        }
+                                    }
+                                }
+                            },
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(14.dp)
+                        ) {
+                            Text("Sign In  →", color = TextHigh)
+                        }
+                        Text("Forgot password?", color = TextMuted, modifier = Modifier.align(androidx.compose.ui.Alignment.CenterHorizontally))
+                    }
                 }
+            }
+
+            item {
+                Text(
+                    text = "Role-based access · Secure login",
+                    color = TextMuted,
+                    modifier = Modifier.fillMaxWidth(),
+                    style = MaterialTheme.typography.bodySmall
+                )
+            }
+
+            item {
+                OutlinedButton(
+                    onClick = {
+                        message = ""
+                        name = ""
+                        rollNo = ""
+                        username = ""
+                        password = ""
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(14.dp)
+                ) {
+                    Text("Clear Form", color = TextHigh)
+                }
+            }
+
+            if (message.isNotBlank()) {
+                item {
+                    HiFiCard(containerColor = Color(0xFFF5575C).copy(alpha = 0.14f)) {
+                        Text(
+                            text = message,
+                            modifier = Modifier.padding(12.dp),
+                            color = TextHigh
+                        )
+                    }
+                }
+            }
+
+            item {
+                Spacer(modifier = Modifier.height(12.dp))
             }
         }
     }

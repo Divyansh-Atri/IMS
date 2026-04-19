@@ -12,7 +12,13 @@ object FirebaseRuntime {
     var isConfigured: Boolean = false
         private set
 
+    @Volatile
+    var appContext: Context? = null
+        private set
+
     fun initialize(context: Context) {
+        appContext = context.applicationContext
+
         val hasFirebaseConfig = listOf(
             BuildConfig.FIREBASE_API_KEY,
             BuildConfig.FIREBASE_APP_ID,

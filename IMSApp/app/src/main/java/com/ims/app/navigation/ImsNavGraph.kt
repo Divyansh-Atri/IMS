@@ -67,7 +67,14 @@ fun ImsNavGraph(navController: NavHostController = rememberNavController()) {
             if (user?.role == UserRole.ADMIN || user?.role == UserRole.TEACHER) {
                 AttendanceScreen(
                     onBack = { navController.popBackStack() },
-                    onOpenReport = { navController.navigate(Screen.AttendanceReport.route) }
+                    onOpenReport = { navController.navigate(Screen.AttendanceReport.route) },
+                    onOpenHome = {
+                        navController.navigate(Screen.Dashboard.route) {
+                            launchSingleTop = true
+                        }
+                    },
+                    onOpenExams = { navController.navigate(Screen.Exams.route) },
+                    onOpenProfile = { navController.navigate(Screen.Settings.route) }
                 )
             } else {
                 AccessDeniedScreen(
@@ -80,7 +87,16 @@ fun ImsNavGraph(navController: NavHostController = rememberNavController()) {
         composable(Screen.AttendanceReport.route) {
             val user = AppSession.currentUser
             if (user?.role == UserRole.ADMIN || user?.role == UserRole.TEACHER) {
-                AttendanceReportScreen(onBack = { navController.popBackStack() })
+                AttendanceReportScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenHome = {
+                        navController.navigate(Screen.Dashboard.route) {
+                            launchSingleTop = true
+                        }
+                    },
+                    onOpenExams = { navController.navigate(Screen.Exams.route) },
+                    onOpenProfile = { navController.navigate(Screen.Settings.route) }
+                )
             } else {
                 AccessDeniedScreen(
                     title = "Report Access Restricted",
@@ -92,7 +108,16 @@ fun ImsNavGraph(navController: NavHostController = rememberNavController()) {
         composable(Screen.Exams.route) {
             val user = AppSession.currentUser
             if (user?.role == UserRole.ADMIN || user?.role == UserRole.TEACHER) {
-                ExamsScreen(onBack = { navController.popBackStack() })
+                ExamsScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenHome = {
+                        navController.navigate(Screen.Dashboard.route) {
+                            launchSingleTop = true
+                        }
+                    },
+                    onOpenAttendance = { navController.navigate(Screen.Attendance.route) },
+                    onOpenProfile = { navController.navigate(Screen.Settings.route) }
+                )
             } else {
                 AccessDeniedScreen(
                     title = "Exams Access Restricted",
@@ -106,7 +131,14 @@ fun ImsNavGraph(navController: NavHostController = rememberNavController()) {
             if (user != null) {
                 ResultsScreen(
                     currentUser = user,
-                    onBack = { navController.popBackStack() }
+                    onBack = { navController.popBackStack() },
+                    onOpenHome = {
+                        navController.navigate(Screen.Dashboard.route) {
+                            launchSingleTop = true
+                        }
+                    },
+                    onOpenAttendance = { navController.navigate(Screen.Attendance.route) },
+                    onOpenProfile = { navController.navigate(Screen.Settings.route) }
                 )
             } else {
                 AccessDeniedScreen(
@@ -149,7 +181,22 @@ fun ImsNavGraph(navController: NavHostController = rememberNavController()) {
         composable(Screen.Settings.route) {
             val user = AppSession.currentUser
             if (user?.role == UserRole.ADMIN) {
-                SettingsScreen(onBack = { navController.popBackStack() })
+                SettingsScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenHome = {
+                        navController.navigate(Screen.Dashboard.route) {
+                            launchSingleTop = true
+                        }
+                    },
+                    onOpenAttendance = { navController.navigate(Screen.Attendance.route) },
+                    onOpenExams = { navController.navigate(Screen.Exams.route) },
+                    onLogout = {
+                        AppSession.currentUser = null
+                        navController.navigate(Screen.Login.route) {
+                            popUpTo(Screen.Dashboard.route) { inclusive = true }
+                        }
+                    }
+                )
             } else {
                 AccessDeniedScreen(
                     title = "Settings Access Restricted",

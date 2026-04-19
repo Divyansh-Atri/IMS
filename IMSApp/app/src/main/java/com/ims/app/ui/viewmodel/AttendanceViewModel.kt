@@ -32,6 +32,11 @@ class AttendanceViewModel(
         repository.updateAttendanceSheet(entries)
     }
 
+    fun markAll(status: AttendanceStatus) {
+        entries = entries.map { it.copy(status = status) }
+        repository.updateAttendanceSheet(entries)
+    }
+
     fun saveAttendance() {
         saveMessage = repository.saveAttendance(entries)
     }
