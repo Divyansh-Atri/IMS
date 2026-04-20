@@ -15,6 +15,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Button
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -23,6 +25,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -59,6 +62,10 @@ fun ExamsScreen(
     onOpenProfile: () -> Unit = {},
     viewModel: ExamsViewModel = viewModel()
 ) {
+    LaunchedEffect(Unit) {
+        viewModel.refreshData()
+    }
+
     val showCreate = remember { mutableStateOf(false) }
     val showDetail = remember { mutableStateOf(false) }
     val selectedFilter = remember { mutableStateOf("All") }
@@ -212,12 +219,18 @@ fun ExamsScreen(
                 val selectedExam = viewModel.exams.firstOrNull { it.id == viewModel.selectedExamId }
 
                 if (selectedExam != null) {
+                    val examStudents = viewModel.studentsForSelectedExam()
+                    val examCourseName = viewModel.selectedExamCourseName()
+
                     // Exam info
                     item {
                         HiFiCard(shape = RoundedCornerShape(16.dp)) {
                             Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                 Text(selectedExam.title, color = TextHigh, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                                 Text("${selectedExam.type}  ·  ${selectedExam.date}", color = TextMuted)
+                                if (examCourseName.isNotBlank()) {
+                                    Text("Course: $examCourseName", color = TextMuted, style = MaterialTheme.typography.bodySmall)
+                                }
                                 Text("Components: ${selectedExam.components.joinToString { "${it.name} (${it.maxMarks}m, ${it.weightage}%)" }}", color = TextMuted, style = MaterialTheme.typography.bodySmall)
                             }
                         }
@@ -291,12 +304,12 @@ fun ExamsScreen(
                         HiFiCard(shape = RoundedCornerShape(16.dp)) {
                             Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                 Text("Enter Student Marks", color = TextHigh, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                                Text("Enter marks for each component per student.", color = TextMuted, style = MaterialTheme.typography.bodySmall)
+                                Text("Enter marks for students in ${selectedExam.type}.", color = TextMuted, style = MaterialTheme.typography.bodySmall)
                             }
                         }
                     }
 
-                    items(viewModel.students.take(20), key = { it.id }) { student ->
+                    items(examStudents, key = { it.id }) { student ->
                         val marks = viewModel.marksByStudentId[student.id].orEmpty()
                         HiFiCard(shape = RoundedCornerShape(12.dp)) {
                             Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -364,25 +377,76 @@ fun ExamsScreen(
                     )
                 }
                 item {
-                    CreateField(
-                        label = "Exam Type",
-                        value = viewModel.type,
-                        onValueChange = { viewModel.type = it }
-                    )
+                    // Batch selector (stored in exam.type field)
+                    var showBatchDrop by remember { mutableStateOf(false) }
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text("Batch", color = TextMuted, fontWeight = FontWeight.SemiBold)
+                        Box {
+                            OutlinedTextField(
+                                value = viewModel.type.ifBlank { "Select Batch" },
+                                onValueChange = {},
+                                readOnly = true,
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(14.dp),
+                                colors = OutlinedTextFieldDefaults.colors(
+                                    focusedContainerColor = NightSurfaceAlt,
+                                    unfocusedContainerColor = NightSurfaceAlt,
+                                    focusedBorderColor = Color.Transparent,
+                                    unfocusedBorderColor = Color.Transparent,
+                                    focusedTextColor = TextHigh,
+                                    unfocusedTextColor = TextHigh
+                                )
+                            )
+                            DropdownMenu(expanded = showBatchDrop, onDismissRequest = { showBatchDrop = false }) {
+                                viewModel.batches.forEach { batch ->
+                                    DropdownMenuItem(
+                                        text = { Text(batch.name) },
+                                        onClick = {
+                                            viewModel.type = batch.name
+                                            showBatchDrop = false
+                                        }
+                                    )
+                                }
+                            }
+                            Box(modifier = Modifier.matchParentSize().clickable { showBatchDrop = true })
+                        }
+                    }
                 }
                 item {
-                    CreateField(
-                        label = "Batches",
-                        value = "CS-A, CS-B",
-                        onValueChange = {}
-                    )
-                }
-                item {
-                    CreateField(
-                        label = "Subjects",
-                        value = viewModel.componentName,
-                        onValueChange = { viewModel.componentName = it }
-                    )
+                    // Subject/component selector from repository
+                    var showSubjectDrop by remember { mutableStateOf(false) }
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text("Subject / Component", color = TextMuted, fontWeight = FontWeight.SemiBold)
+                        Box {
+                            OutlinedTextField(
+                                value = viewModel.componentName.ifBlank { "Select Subject" },
+                                onValueChange = {},
+                                readOnly = true,
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(14.dp),
+                                colors = OutlinedTextFieldDefaults.colors(
+                                    focusedContainerColor = NightSurfaceAlt,
+                                    unfocusedContainerColor = NightSurfaceAlt,
+                                    focusedBorderColor = Color.Transparent,
+                                    unfocusedBorderColor = Color.Transparent,
+                                    focusedTextColor = TextHigh,
+                                    unfocusedTextColor = TextHigh
+                                )
+                            )
+                            DropdownMenu(expanded = showSubjectDrop, onDismissRequest = { showSubjectDrop = false }) {
+                                viewModel.subjects.forEach { subject ->
+                                    DropdownMenuItem(
+                                        text = { Text(subject.name) },
+                                        onClick = {
+                                            viewModel.componentName = subject.name
+                                            showSubjectDrop = false
+                                        }
+                                    )
+                                }
+                            }
+                            Box(modifier = Modifier.matchParentSize().clickable { showSubjectDrop = true })
+                        }
+                    }
                 }
                 item {
                     DatePickerInputField(

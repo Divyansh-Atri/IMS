@@ -121,19 +121,24 @@ class InstituteOpsViewModel(
         statusMessage = "Course created successfully."
     }
 
-    fun addBatch(name: String, courseId: String, studentIds: List<String>) {
+    fun addBatch(name: String, courseId: String, studentIds: List<String>): Boolean {
         clearMessages()
         if (name.isBlank()) {
             operationError = "Batch name is required."
-            return
+            return false
         }
         if (courseId.isBlank()) {
             operationError = "Select a course for the batch."
-            return
+            return false
+        }
+        if (courses.none { it.id == courseId }) {
+            operationError = "Selected course is invalid. Please reselect course."
+            return false
         }
         repository.addBatch(name, courseId, studentIds)
         refresh()
         statusMessage = "Batch created successfully."
+        return true
     }
 
     fun transferStudent(studentId: String, fromBatchId: String, toBatchId: String) {
@@ -154,11 +159,13 @@ class InstituteOpsViewModel(
             return
         }
 
+        val courseOptions = courses.map { it.name }.distinct().ifEmpty { listOf("B.Tech CSE", "B.Tech AI") }
+
         val fields = mutableListOf(
             AdmissionField("full_name", "Full Name", AdmissionFieldType.TEXT, required = true),
             AdmissionField("email", "Email", AdmissionFieldType.EMAIL, required = true),
             AdmissionField("phone", "Phone", AdmissionFieldType.PHONE, required = true),
-            AdmissionField("program", "Preferred Program", AdmissionFieldType.SELECT, required = true, options = listOf("B.Tech CSE", "B.Tech AI"))
+            AdmissionField("program", "Preferred Program", AdmissionFieldType.SELECT, required = true, options = courseOptions)
         )
         if (includeGuardian) {
             fields += AdmissionField("guardian_name", "Guardian Name", AdmissionFieldType.TEXT, required = true)

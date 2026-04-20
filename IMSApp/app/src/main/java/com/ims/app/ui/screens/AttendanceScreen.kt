@@ -20,6 +20,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -54,11 +55,15 @@ fun AttendanceScreen(
     onOpenProfile: () -> Unit = {},
     viewModel: AttendanceViewModel = viewModel()
 ) {
-    val batchOptions = remember { listOf("All Batches", "CS Batch A", "CS Batch B") }
-    val subjectOptions = remember { listOf("DSA", "OS", "CN", "Maths", "AI-ML") }
+    LaunchedEffect(Unit) {
+        viewModel.refreshData()
+    }
+
+    val batchOptions = remember(viewModel.batches) { listOf("All Batches") + viewModel.batches.map { it.name } }
+    val subjectOptions = remember(viewModel.subjects) { viewModel.subjects.map { it.name } }
 
     val selectedBatch = remember { mutableStateOf("All Batches") }
-    val selectedSubject = remember { mutableStateOf("DSA") }
+    val selectedSubject = remember(subjectOptions) { mutableStateOf(subjectOptions.firstOrNull() ?: "Data Structures") }
     val selectedDate = remember { mutableStateOf("Apr 19") }
     var showBatchMenu by remember { mutableStateOf(false) }
     var showSubjectMenu by remember { mutableStateOf(false) }
@@ -69,15 +74,16 @@ fun AttendanceScreen(
         else -> "Mark Attendance"
     }
 
-    val filteredEntries = remember(viewModel.entries, selectedBatch.value) {
-        when (selectedBatch.value) {
-            "CS Batch A" -> viewModel.entries.filter {
-                it.student.rollNo.takeLast(1).toIntOrNull()?.rem(2) == 1
+    val filteredEntries = remember(viewModel.entries, selectedBatch.value, viewModel.batches) {
+        if (selectedBatch.value == "All Batches") {
+            viewModel.entries
+        } else {
+            val batch = viewModel.batches.firstOrNull { it.name == selectedBatch.value }
+            if (batch != null) {
+                viewModel.entries.filter { entry -> entry.student.id in batch.studentIds }
+            } else {
+                viewModel.entries.filter { it.student.batch == selectedBatch.value }
             }
-            "CS Batch B" -> viewModel.entries.filter {
-                it.student.rollNo.takeLast(1).toIntOrNull()?.rem(2) == 0
-            }
-            else -> viewModel.entries
         }
     }
 
@@ -170,9 +176,9 @@ fun AttendanceScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text("Mark All:", color = TextMuted, modifier = Modifier.weight(1f))
-                            HiFiPill(text = "Present", selected = false, onClick = { viewModel.markAll(AttendanceStatus.PRESENT) })
-                            HiFiPill(text = "Absent", selected = false, onClick = { viewModel.markAll(AttendanceStatus.ABSENT) })
-                            HiFiPill(text = "Leave", selected = false, onClick = { viewModel.markAll(AttendanceStatus.LEAVE) })
+                            HiFiPill(text = "Present", selected = false, onClick = { viewModel.markAll(AttendanceStatus.PRESENT, filteredEntries.map { it.student.id }.toSet()) })
+                            HiFiPill(text = "Absent", selected = false, onClick = { viewModel.markAll(AttendanceStatus.ABSENT, filteredEntries.map { it.student.id }.toSet()) })
+                            HiFiPill(text = "Leave", selected = false, onClick = { viewModel.markAll(AttendanceStatus.LEAVE, filteredEntries.map { it.student.id }.toSet()) })
                         }
                     }
                 }

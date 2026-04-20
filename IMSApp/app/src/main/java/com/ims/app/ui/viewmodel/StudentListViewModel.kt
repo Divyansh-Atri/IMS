@@ -13,11 +13,22 @@ class StudentListViewModel(
     private val repository: FakeImsRepository = FakeImsRepository()
 ) : ViewModel() {
 
+    data class FilterOption(
+        val value: String,
+        val label: String
+    )
+
     var statusMessage by mutableStateOf("")
         private set
 
     var operationError by mutableStateOf("")
         private set
+
+    fun getAvailableFilters(): List<FilterOption> {
+        val batchFilters = repository.getBatches().map { FilterOption("batch:${it.id}", "Batch: ${it.name}") }
+        val courseFilters = repository.getCourses().map { FilterOption("course:${it.id}", "Course: ${it.name}") }
+        return listOf(FilterOption("all", "All")) + batchFilters + courseFilters
+    }
 
     fun getFilteredStudents(currentUser: SessionUser, searchQuery: String, filterBy: String): List<Student> {
         val allStudents = repository.getStudents()
@@ -36,11 +47,17 @@ class StudentListViewModel(
                     }
                 }
                 
-                when (filterBy) {
-                    "Batch A" -> filtered.filter { it.batch.equals("Batch A", ignoreCase = true) }
-                    "Batch B" -> filtered.filter { it.batch.equals("Batch B", ignoreCase = true) }
-                    "B.Tech CSE" -> filtered.filter { it.course.equals("B.Tech CSE", ignoreCase = true) }
-                    "B.Tech AI" -> filtered.filter { it.course.equals("B.Tech AI", ignoreCase = true) }
+                when {
+                    filterBy.startsWith("batch:") -> {
+                        val batchId = filterBy.removePrefix("batch:")
+                        val batchName = repository.getBatchById(batchId)?.name
+                        if (batchName.isNullOrBlank()) filtered else filtered.filter { it.batch.equals(batchName, ignoreCase = true) }
+                    }
+                    filterBy.startsWith("course:") -> {
+                        val courseId = filterBy.removePrefix("course:")
+                        val courseName = repository.getCourseById(courseId)?.name
+                        if (courseName.isNullOrBlank()) filtered else filtered.filter { it.course.equals(courseName, ignoreCase = true) }
+                    }
                     else -> filtered
                 }
             }

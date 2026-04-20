@@ -335,8 +335,8 @@ private fun androidx.compose.foundation.lazy.LazyListScope.academicsTab(viewMode
                 }
                 
                 Button(onClick = {
-                    if (batchName.isNotBlank() && selectedCourseId.isNotBlank() && selectedStudents.value.isNotEmpty()) {
-                        viewModel.addBatch(batchName, selectedCourseId, selectedStudents.value.toList())
+                    val created = viewModel.addBatch(batchName, selectedCourseId, selectedStudents.value.toList())
+                    if (created) {
                         batchName = ""
                         selectedCourseId = ""
                         selectedStudentId = ""

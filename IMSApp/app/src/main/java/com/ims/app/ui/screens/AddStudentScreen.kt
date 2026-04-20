@@ -21,6 +21,7 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -56,13 +57,18 @@ fun AddStudentScreen(
 ) {
     var name by remember { mutableStateOf("") }
     var rollNo by remember { mutableStateOf("") }
-    var batch by remember { mutableStateOf("") }
+    var selectedBatchId by remember { mutableStateOf("") }
+    var showBatchMenu by remember { mutableStateOf(false) }
     var phone by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
-    var selectedCourse by remember { mutableStateOf("") }
-    var showCourseMenu by remember { mutableStateOf(false) }
 
     val context = LocalContext.current
+    val selectedBatch = viewModel.batches.firstOrNull { it.id == selectedBatchId }
+    val selectedCourse = viewModel.courses.firstOrNull { it.id == selectedBatch?.courseId }?.name.orEmpty()
+
+    LaunchedEffect(Unit) {
+        viewModel.refreshData()
+    }
 
     Box(
         modifier = Modifier
@@ -134,45 +140,47 @@ fun AddStudentScreen(
                                 )
                             )
 
-                            OutlinedTextField(
-                                value = batch,
-                                onValueChange = { batch = it },
-                                label = { Text("Batch *") },
-                                modifier = Modifier.fillMaxWidth(),
-                                shape = RoundedCornerShape(12.dp),
-                                colors = OutlinedTextFieldDefaults.colors(
-                                    focusedContainerColor = NightSurfaceAlt,
-                                    unfocusedContainerColor = NightSurfaceAlt,
-                                    focusedTextColor = TextHigh,
-                                    unfocusedTextColor = TextHigh
-                                )
-                            )
-
                             Box {
                                 Button(
-                                    onClick = { showCourseMenu = true },
+                                    onClick = { showBatchMenu = true },
                                     modifier = Modifier.fillMaxWidth(),
                                     colors = androidx.compose.material3.ButtonDefaults.buttonColors(
                                         containerColor = NightSurfaceAlt,
                                         contentColor = TextHigh
                                     )
                                 ) {
-                                    Text("Course: ${selectedCourse.ifBlank { "Select Course" }}")
+                                    Text(
+                                        "Batch: ${selectedBatch?.name ?: "Select Batch"}",
+                                        modifier = Modifier.fillMaxWidth()
+                                    )
                                 }
-                                
+
                                 androidx.compose.material3.DropdownMenu(
-                                    expanded = showCourseMenu,
-                                    onDismissRequest = { showCourseMenu = false }
+                                    expanded = showBatchMenu,
+                                    onDismissRequest = { showBatchMenu = false }
                                 ) {
-                                    listOf("B.Tech CSE", "B.Tech AI", "B.Tech ECE", "B.Tech ME").forEach { course ->
+                                    viewModel.batches.forEach { batch ->
                                         androidx.compose.material3.DropdownMenuItem(
-                                            text = { Text(course) },
+                                            text = { Text(batch.name) },
                                             onClick = {
-                                                selectedCourse = course
-                                                showCourseMenu = false
+                                                selectedBatchId = batch.id
+                                                showBatchMenu = false
                                             }
                                         )
                                     }
+                                }
+                            }
+
+                            Box {
+                                Button(
+                                    onClick = {},
+                                    modifier = Modifier.fillMaxWidth(),
+                                    colors = androidx.compose.material3.ButtonDefaults.buttonColors(
+                                        containerColor = NightSurfaceAlt,
+                                        contentColor = TextHigh
+                                    )
+                                ) {
+                                    Text("Course: ${selectedCourse.ifBlank { "Select Batch First" }}")
                                 }
                             }
 
@@ -210,26 +218,24 @@ fun AddStudentScreen(
 
                             Button(
                                 onClick = {
-                                    if (name.isNotBlank() && rollNo.isNotBlank() && batch.isNotBlank()) {
+                                    if (name.isNotBlank() && rollNo.isNotBlank() && selectedBatchId.isNotBlank()) {
                                         val success = viewModel.addStudent(
                                             name = name.trim(),
                                             rollNo = rollNo.trim(),
-                                            batch = batch.trim(),
+                                            batchId = selectedBatchId,
                                             phone = phone.trim(),
-                                            email = email.trim(),
-                                            course = selectedCourse.trim()
+                                            email = email.trim()
                                         )
 
                                         if (success) {
                                             Toast.makeText(context, "Student Added Successfully!", Toast.LENGTH_SHORT).show()
                                             name = ""
                                             rollNo = ""
-                                            batch = ""
+                                            selectedBatchId = ""
                                             phone = ""
                                             email = ""
-                                            selectedCourse = ""
                                         } else {
-                                            Toast.makeText(context, "Roll number already exists!", Toast.LENGTH_SHORT).show()
+                                            Toast.makeText(context, viewModel.operationError.ifBlank { "Could not add student" }, Toast.LENGTH_SHORT).show()
                                         }
                                     } else {
                                         Toast.makeText(context, "Please fill all required fields", Toast.LENGTH_SHORT).show()

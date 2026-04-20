@@ -9,6 +9,9 @@ import com.ims.app.data.model.ExamComponent
 import com.ims.app.data.model.GradeRange
 import com.ims.app.data.model.Result
 import com.ims.app.data.model.Student
+import com.ims.app.data.model.BatchItem
+import com.ims.app.data.model.CourseItem
+import com.ims.app.data.model.SubjectItem
 import com.ims.app.data.repository.FakeImsRepository
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -19,7 +22,7 @@ class ExamsViewModel(
 ) : ViewModel() {
 
     var title by mutableStateOf("")
-    var type by mutableStateOf("Marks")
+    var type by mutableStateOf("")
     var date by mutableStateOf("")
     var componentName by mutableStateOf("")
     var componentMaxMarks by mutableStateOf("")
@@ -41,6 +44,15 @@ class ExamsViewModel(
     var students by mutableStateOf(emptyList<Student>())
         private set
 
+    var batches by mutableStateOf(emptyList<BatchItem>())
+        private set
+
+    var subjects by mutableStateOf(emptyList<SubjectItem>())
+        private set
+
+    var courses by mutableStateOf(emptyList<CourseItem>())
+        private set
+
     var marksByStudentId by mutableStateOf<Map<String, List<String>>>(emptyMap())
         private set
 
@@ -57,8 +69,28 @@ class ExamsViewModel(
         private set
 
     init {
+        refreshData()
+    }
+
+    fun refreshData() {
         exams = repository.getExams()
         students = repository.getStudents()
+        batches = repository.getBatches()
+        subjects = repository.getSubjects()
+        courses = repository.getCourses()
+
+        selectedExamId?.let { examId ->
+            if (repository.hasExam(examId)) {
+                gradeRanges = repository.getGradeRanges(examId)
+                initializeMarksGrid(examId)
+                publishedResults = repository.getPublishedResults(examId)
+            } else {
+                selectedExamId = null
+                gradeRanges = emptyList()
+                publishedResults = emptyList()
+                marksByStudentId = emptyMap()
+            }
+        }
     }
 
     fun addComponent() {
@@ -89,8 +121,13 @@ class ExamsViewModel(
     }
 
     private fun validateExamDraft(): Boolean {
-        if (title.isBlank() || date.isBlank()) {
-            publishMessage = "Please fill exam title and date."
+        if (title.isBlank() || type.isBlank() || date.isBlank()) {
+            publishMessage = "Please fill exam title, batch, and date."
+            return false
+        }
+
+        if (batches.none { it.name == type.trim() }) {
+            publishMessage = "Please select a valid batch from the list."
             return false
         }
 
@@ -164,7 +201,7 @@ class ExamsViewModel(
     fun cancelEditing() {
         editingExamId = null
         title = ""
-        type = "Marks"
+        type = ""
         date = ""
         draftComponents = emptyList()
         componentName = ""
@@ -242,6 +279,25 @@ class ExamsViewModel(
         publishedResults = repository.getPublishedResults(examId)
     }
 
+    private fun studentsForExam(exam: Exam?): List<Student> {
+        if (exam == null) return students
+        val batch = batches.firstOrNull { it.name.equals(exam.type, ignoreCase = true) }
+        if (batch == null) return students
+        val ids = batch.studentIds.toSet()
+        return students.filter { it.id in ids }
+    }
+
+    fun studentsForSelectedExam(): List<Student> {
+        val exam = exams.firstOrNull { it.id == selectedExamId }
+        return studentsForExam(exam)
+    }
+
+    fun selectedExamCourseName(): String {
+        val exam = exams.firstOrNull { it.id == selectedExamId } ?: return ""
+        val batch = batches.firstOrNull { it.name.equals(exam.type, ignoreCase = true) } ?: return ""
+        return courses.firstOrNull { it.id == batch.courseId }?.name.orEmpty()
+    }
+
     private fun initializeMarksGrid(examId: String) {
         val exam = exams.firstOrNull { it.id == examId }
         if (exam == null || exam.components.isEmpty()) {
@@ -249,8 +305,10 @@ class ExamsViewModel(
             return
         }
 
-        marksByStudentId = students.associate { student ->
-            student.id to List(exam.components.size) { "" }
+        val targetStudents = studentsForExam(exam)
+        marksByStudentId = targetStudents.associate { student ->
+            val existingMarks = marksByStudentId[student.id]
+            student.id to List(exam.components.size) { idx -> existingMarks?.getOrNull(idx).orEmpty() }
         }
     }
 
@@ -327,8 +385,10 @@ class ExamsViewModel(
             return
         }
 
+        val targetStudents = studentsForExam(exam)
+
         // Only include students who have marks filled in (at least one non-empty field)
-        val filledStudents = students.filter { student ->
+        val filledStudents = targetStudents.filter { student ->
             val rawMarks = marksByStudentId[student.id].orEmpty()
             rawMarks.any { it.isNotBlank() }
         }

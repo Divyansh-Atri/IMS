@@ -57,8 +57,10 @@ fun StudentListScreen(
     viewModel: StudentListViewModel = viewModel()
 ) {
     var searchQuery by remember { mutableStateOf("") }
-    var filterBy by remember { mutableStateOf("All") }
+    var filterBy by remember { mutableStateOf("all") }
     var showFilterMenu by remember { mutableStateOf(false) }
+    val availableFilters = viewModel.getAvailableFilters()
+    val selectedFilterLabel = availableFilters.firstOrNull { it.value == filterBy }?.label ?: "All"
 
     val students = viewModel.getFilteredStudents(currentUser, searchQuery, filterBy)
 
@@ -123,18 +125,18 @@ fun StudentListScreen(
                                         contentColor = TextHigh
                                     )
                                 ) {
-                                    Text("Filter: $filterBy")
+                                    Text("Filter: $selectedFilterLabel")
                                 }
                                 
                                 androidx.compose.material3.DropdownMenu(
                                     expanded = showFilterMenu,
                                     onDismissRequest = { showFilterMenu = false }
                                 ) {
-                                    listOf("All", "Batch A", "Batch B", "B.Tech CSE", "B.Tech AI").forEach { filter ->
+                                    availableFilters.forEach { filter ->
                                         androidx.compose.material3.DropdownMenuItem(
-                                            text = { Text(filter) },
+                                            text = { Text(filter.label) },
                                             onClick = {
-                                                filterBy = filter
+                                                filterBy = filter.value
                                                 showFilterMenu = false
                                             }
                                         )

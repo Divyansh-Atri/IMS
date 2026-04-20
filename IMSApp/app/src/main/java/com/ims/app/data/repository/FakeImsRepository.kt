@@ -176,7 +176,7 @@ class FakeImsRepository {
     )
 
     companion object {
-        private val SUBJECTS = listOf("DSA", "OS", "CN", "Maths", "AI-ML")
+        private val SUBJECTS = listOf("Data Structures", "Operating Systems", "Computer Networks", "Mobile Development", "Cloud Foundations")
         private const val LOCAL_PREFS_NAME = "ims_state_cache"
         private const val LOCAL_PAYLOAD_KEY = "payload"
         private val stateLock = Any()
@@ -205,22 +205,22 @@ class FakeImsRepository {
                 ),
                 Exam(
                     id = "EX102",
-                    title = "Unit Test - Maths",
-                    type = "All Batches",
+                    title = "Unit Test - Operating Systems",
+                    type = "CS Batch A",
                     date = "2026-05-02",
-                    components = listOf(ExamComponent("Maths", 50, 100))
+                    components = listOf(ExamComponent("Operating Systems", 50, 100))
                 ),
                 Exam(
                     id = "EX103",
-                    title = "Final - Physics",
-                    type = "CS + EC",
+                    title = "Final - Cloud Foundations",
+                    type = "AI Batch B",
                     date = "2026-05-10",
-                    components = listOf(ExamComponent("Physics", 100, 100))
+                    components = listOf(ExamComponent("Cloud Foundations", 100, 100))
                 ),
                 Exam(
                     id = "EX104",
-                    title = "Lab Practical",
-                    type = "CS Batch B",
+                    title = "Lab Practical - Data Structures",
+                    type = "CS Batch A",
                     date = "2026-03-18",
                     components = listOf(ExamComponent("Lab", 30, 100))
                 )
@@ -264,11 +264,13 @@ class FakeImsRepository {
 
         if (InMemoryState.timeTableEntries.isEmpty()) {
             InMemoryState.timeTableEntries += listOf(
-                TimeTableEntry("TT1", "Data Structures", "Dr. Smith", "B.Tech CSE A", "Monday", "09:00", "10:00"),
-                TimeTableEntry("TT2", "Operating Systems", "Prof. Johnson", "B.Tech CSE A", "Monday", "10:30", "11:30"),
-                TimeTableEntry("TT3", "Computer Networks", "Dr. Brown", "B.Tech CSE A", "Tuesday", "09:00", "10:00"),
-                TimeTableEntry("TT4", "Mobile Development", "Prof. Davis", "B.Tech CSE A", "Wednesday", "14:00", "15:00"),
-                TimeTableEntry("TT5", "Cloud Foundations", "Dr. Wilson", "B.Tech AI B", "Thursday", "11:00", "12:00")
+                TimeTableEntry("TT1", "Data Structures", "Dr. Smith", "CS Batch A", "Monday", "09:00", "10:00"),
+                TimeTableEntry("TT2", "Operating Systems", "Prof. Johnson", "CS Batch A", "Monday", "10:30", "11:30"),
+                TimeTableEntry("TT3", "Computer Networks", "Dr. Brown", "CS Batch A", "Tuesday", "09:00", "10:00"),
+                TimeTableEntry("TT4", "Mobile Development", "Prof. Davis", "CS Batch A", "Wednesday", "14:00", "15:00"),
+                TimeTableEntry("TT5", "Cloud Foundations", "Dr. Wilson", "AI Batch B", "Thursday", "11:00", "12:00"),
+                TimeTableEntry("TT6", "Data Structures", "Dr. Smith", "AI Batch B", "Tuesday", "09:00", "10:00"),
+                TimeTableEntry("TT7", "Computer Networks", "Dr. Brown", "AI Batch B", "Wednesday", "10:30", "11:30")
             )
             persistState()
         }
@@ -544,6 +546,20 @@ class FakeImsRepository {
         persistState()
     }
 
+    fun addStudentToBatch(student: Student, batchId: String): Student? {
+        val batchIndex = InMemoryState.batches.indexOfFirst { it.id == batchId }
+        if (batchIndex == -1) return null
+
+        val batch = InMemoryState.batches[batchIndex]
+        val courseName = InMemoryState.courses.firstOrNull { it.id == batch.courseId }?.name.orEmpty()
+        val normalizedStudent = student.copy(batch = batch.name, course = courseName)
+
+        InMemoryState.students += normalizedStudent
+        InMemoryState.batches[batchIndex] = batch.copy(studentIds = (batch.studentIds + normalizedStudent.id).distinct())
+        persistState()
+        return normalizedStudent
+    }
+
     fun findStudentByRollNo(rollNo: String): Student? {
         return studentsRef().firstOrNull { it.rollNo.equals(rollNo.trim(), ignoreCase = true) }
     }
@@ -555,6 +571,10 @@ class FakeImsRepository {
     fun getStudentsByCourse(course: String): List<Student> {
         return studentsRef().filter { it.course.equals(course.trim(), ignoreCase = true) }
     }
+
+    fun getCourseById(courseId: String): CourseItem? = InMemoryState.courses.firstOrNull { it.id == courseId }
+
+    fun getBatchById(batchId: String): BatchItem? = InMemoryState.batches.firstOrNull { it.id == batchId }
 
     fun createAttendanceSheet(): List<AttendanceEntry> {
         val existing = InMemoryState.attendanceSheet
@@ -966,6 +986,13 @@ class FakeImsRepository {
 
     fun addBatch(name: String, courseId: String, studentIds: List<String>): BatchItem {
         val validStudents = studentIds.filter { id -> studentsRef().any { it.id == id } }.distinct()
+        val courseName = InMemoryState.courses.firstOrNull { it.id == courseId }?.name.orEmpty()
+
+        // A student should belong to one active batch group.
+        InMemoryState.batches.replaceAll { existing ->
+            existing.copy(studentIds = existing.studentIds.filterNot { it in validStudents })
+        }
+
         val batch = BatchItem(
             id = "BT${InMemoryState.batches.size + 1}",
             name = name.trim(),
@@ -973,6 +1000,17 @@ class FakeImsRepository {
             studentIds = validStudents
         )
         InMemoryState.batches += batch
+
+        if (validStudents.isNotEmpty()) {
+            InMemoryState.students.replaceAll { student ->
+                if (student.id in validStudents) {
+                    student.copy(batch = batch.name, course = courseName)
+                } else {
+                    student
+                }
+            }
+        }
+
         persistState()
         return batch
     }
@@ -987,7 +1025,18 @@ class FakeImsRepository {
         if (studentId !in fromBatch.studentIds) return false
 
         InMemoryState.batches[fromIndex] = fromBatch.copy(studentIds = fromBatch.studentIds.filterNot { it == studentId })
-        InMemoryState.batches[toIndex] = toBatch.copy(studentIds = (toBatch.studentIds + studentId).distinct())
+        val updatedToBatch = toBatch.copy(studentIds = (toBatch.studentIds + studentId).distinct())
+        InMemoryState.batches[toIndex] = updatedToBatch
+
+        val toCourseName = InMemoryState.courses.firstOrNull { it.id == updatedToBatch.courseId }?.name.orEmpty()
+        InMemoryState.students.replaceAll { student ->
+            if (student.id == studentId) {
+                student.copy(batch = updatedToBatch.name, course = toCourseName)
+            } else {
+                student
+            }
+        }
+
         persistState()
         return true
     }
@@ -1180,10 +1229,18 @@ class FakeImsRepository {
         val array = JSONArray(json)
         return List(array.length()) { index ->
             val item = array.getJSONObject(index)
+            val rollNo = item.getString("roll_no")
+            val name = item.getString("name")
+            val isCSBatch = index < 25
             Student(
                 id = (index + 1).toString(),
-                name = item.getString("name"),
-                rollNo = item.getString("roll_no")
+                name = name,
+                rollNo = rollNo,
+                batch = if (isCSBatch) "CS Batch A" else "AI Batch B",
+                course = if (isCSBatch) "B.Tech CSE" else "B.Tech AI",
+                email = "${name.lowercase().replace(" ", ".")}@ims.edu",
+                phone = "+91 98765${(10000 + index).toString().takeLast(5)}",
+                enrolledDate = "2024-07-15"
             )
         }
     }
