@@ -104,6 +104,30 @@ buildConfigField("String", "APP_IDENTIFIER", "\"your.rollnumber.teammate_rollnum
 - Parent: `parent1` to `parent10` (password same as username)
 - Student: use exact student name + roll number
 
+## Usability Principles
+
+1. Visibility of System Status
+	- Color-coded Present/Absent/Leave pills and Pass/Fail badges provide instant feedback.
+	- Attendance progress is shown with percentage indicators, with red highlighting for values below 75%.
+
+2. Recognition over Recall
+	- Bottom navigation with icons and labels remains visible to reduce memory load.
+	- Dashboard module shortcuts help users access key areas without memorizing navigation paths.
+
+3. Consistency and Standards
+	- Unified card shape, spacing, color palette, and action button style are used across all 8 screens.
+
+## Design Inspirations
+
+1. Notion
+	- Inspired the card-based module grid and clean sans-serif typography.
+
+2. Linear
+	- Inspired the dark-mode color system, subtle borders, and status pill badges.
+
+3. Todoist
+	- Inspired the bottom navigation layout and color-coded priority/status indicators.
+
 ## Troubleshooting
 
 - Gradle sync fails: verify JDK 17, SDK 34, and network access.
@@ -114,4 +138,5 @@ buildConfigField("String", "APP_IDENTIFIER", "\"your.rollnumber.teammate_rollnum
 ## Notes
 
 - Student reference list is available in `Student_Details.md`.
+- Figma design reference: [IMS App – Wireframes & Hi-Fi UI](https://www.figma.com/design/TkPWbK8OVgm6IxQrvxnCHR/IMS-App-%E2%80%93-Wireframes---Hi-Fi-UI?node-id=0-1&t=MzWM2FnwYUU0GL6W-1)
 - This repository is maintained as part of coursework deliverables for DASS Assignment 3.
