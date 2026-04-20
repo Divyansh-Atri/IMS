@@ -10,4 +10,8 @@ sealed class Screen(val route: String) {
     data object NoticeBoard : Screen("notice_board")
     data object LeaveManagement : Screen("leave_management")
     data object Settings : Screen("settings")
+    data object InstituteOps : Screen("institute_ops")
+    data object TimeTable : Screen("timetable")
+    data object StudentList : Screen("student_list")
+    data object AddStudent : Screen("add_student")
 }

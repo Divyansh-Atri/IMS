@@ -46,12 +46,15 @@ fun DashboardScreen(
     onOpenResults: () -> Unit,
     onOpenNoticeBoard: () -> Unit,
     onOpenLeaveManagement: () -> Unit,
+    onOpenInstituteOps: () -> Unit,
     onOpenSettings: () -> Unit,
+    onOpenTimeTable: () -> Unit = {},
+    onOpenStudentList: () -> Unit = {},
     onLogout: () -> Unit,
-    viewModel: DashboardViewModel = viewModel()
+    vm: DashboardViewModel = viewModel()
 ) {
-    val modules = viewModel.filteredModulesForRole(currentUser.role)
-    val visibleModules = modules.take(6)
+    val modules = vm.filteredModulesForRole(currentUser.role)
+    val visibleModules = modules
 
     Box(
         modifier = Modifier
@@ -89,18 +92,36 @@ fun DashboardScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(top = 6.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
+                        val roleText = when (currentUser.role) {
+                            UserRole.ADMIN -> "Administrator"
+                            UserRole.TEACHER -> "Teacher"
+                            UserRole.STUDENT -> "Student"
+                            UserRole.PARENT -> "Parent"
+                        }
+                        val emoji = when (currentUser.role) {
+                            UserRole.ADMIN -> "👨‍💼"
+                            UserRole.TEACHER -> "👩‍🏫"
+                            UserRole.STUDENT -> "🎓"
+                            UserRole.PARENT -> "👨‍👩‍👧"
+                        }
+                        
                         Text(
-                            text = "Good morning,",
+                            text = "Welcome back,",
                             style = MaterialTheme.typography.bodyMedium,
                             color = TextMuted
                         )
                         Text(
-                            text = "${currentUser.name} ${if (currentUser.role == UserRole.ADMIN) "👋" else ""}",
+                            text = "${currentUser.name} $emoji",
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
                             color = TextHigh
+                        )
+                        Text(
+                            text = roleText,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = TextMuted.copy(alpha = 0.8f)
                         )
                     }
                     Box(
@@ -121,8 +142,8 @@ fun DashboardScreen(
 
             item {
                 OutlinedTextField(
-                    value = viewModel.searchQuery,
-                    onValueChange = viewModel::updateSearch,
+                    value = vm.searchQuery,
+                    onValueChange = vm::updateSearch,
                     label = { Text("Search students, modules...") },
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(18.dp),
@@ -138,15 +159,21 @@ fun DashboardScreen(
             }
 
             item {
-                Text("Overview", color = TextMuted, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                Text("Dashboard Overview", color = TextMuted, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
             }
 
             item {
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
-                    HiFiStatCard(value = "${viewModel.studentCount}", label = "Students", valueColor = Color(0xFF7A7D96), modifier = Modifier.weight(1f))
+                    HiFiStatCard(value = "${vm.studentCount}", label = "Students", valueColor = Color(0xFF7A7D96), modifier = Modifier.weight(1f))
                     HiFiStatCard(value = "86", label = "Faculty", valueColor = Color(0xFF59BDF5), modifier = Modifier.weight(1f))
                     HiFiStatCard(value = "94%", label = "Present", valueColor = Color(0xFF3BD08E), modifier = Modifier.weight(1f))
-                    HiFiStatCard(value = "3", label = "Exams", valueColor = Color(0xFFF4C646), modifier = Modifier.weight(1f))
+                }
+            }
+
+            // Admin-specific categories
+            if (currentUser.role == UserRole.ADMIN) {
+                item {
+                    Text("Core Management", color = TextMuted, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
                 }
             }
 
@@ -158,21 +185,52 @@ fun DashboardScreen(
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
                     rowItems.forEach { module ->
                         val icon = when (module.title) {
-                            "Attendance" -> "☑"
-                            "Examinations" -> "📋"
-                            "Results" -> "🧾"
-                            "Notice Board" -> "💬"
-                            "Leave Requests" -> "🗓"
+                            "Attendance Reports", "Mark Attendance", "My Attendance", "Attendance Report" -> "☑"
+                            "Examinations", "Create Exams", "My Exams" -> "📋"
+                            "Grade Results", "My Results", "Child Performance" -> "🧾"
+                            "Notice Board", "School Notices" -> "💬"
+                            "Review Leave", "Apply Leave", "Approve Leave" -> "🗓"
                             "Settings" -> "👤"
+                            "Institute Operations" -> "🏛"
+                            "Time Table", "My Schedule", "Class Schedule" -> "🗕"
+                            "Student Management" -> "👥"
+                            "User Management" -> "👤"
+                            "Human Resources" -> "🏢"
+                            "Finance", "Fee Payment" -> "💰"
+                            "News Management" -> "📰"
+                            "My Classes" -> "🏫"
+                            "Teacher Messaging", "Student Messaging", "Parent Messaging" -> "✉"
+                            "My Assignments" -> "📝"
                             else -> "⬢"
                         }
-                        val onClick = when (module.title) {
-                            "Attendance" -> onOpenAttendance
+                        val onClick: () -> Unit = when (module.title) {
+                            // Admin
+                            "Attendance Reports" -> onOpenAttendance
                             "Examinations" -> onOpenExams
-                            "Results" -> onOpenResults
+                            "Grade Results" -> onOpenResults
                             "Notice Board" -> onOpenNoticeBoard
-                            "Leave Requests" -> onOpenLeaveManagement
+                            "Review Leave" -> onOpenLeaveManagement
                             "Settings" -> onOpenSettings
+                            "Institute Operations" -> onOpenInstituteOps
+                            "Time Table" -> onOpenTimeTable
+                            "Student Management" -> onOpenStudentList
+                            "User Management" -> onOpenStudentList
+                            // Teacher
+                            "Mark Attendance" -> onOpenAttendance
+                            "My Classes" -> onOpenAttendance
+                            "Create Exams" -> onOpenExams
+                            "My Schedule" -> onOpenTimeTable
+                            // Student
+                            "My Attendance" -> onOpenAttendance
+                            "My Results" -> onOpenResults
+                            "My Exams" -> onOpenExams
+                            "Apply Leave" -> onOpenLeaveManagement
+                            "Class Schedule" -> onOpenTimeTable
+                            // Parent
+                            "Child Performance" -> onOpenResults
+                            "Attendance Report" -> onOpenAttendance
+                            "Approve Leave" -> onOpenLeaveManagement
+                            "School Notices" -> onOpenNoticeBoard
                             else -> ({})
                         }
                         HiFiCard(
@@ -198,6 +256,21 @@ fun DashboardScreen(
                     repeat(3 - rowItems.size) {
                         Spacer(modifier = Modifier.weight(1f))
                     }
+                }
+            }
+
+            item {
+                Text("Latest News", color = TextMuted, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+            }
+
+            items(vm.latestNews.take(4)) { news ->
+                HiFiCard(shape = RoundedCornerShape(14.dp)) {
+                    Text(
+                        text = "• $news",
+                        modifier = Modifier.padding(12.dp),
+                        color = TextHigh,
+                        style = MaterialTheme.typography.bodyMedium
+                    )
                 }
             }
 

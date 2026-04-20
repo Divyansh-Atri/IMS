@@ -10,7 +10,7 @@ public final class BuildConfig {
   public static final int VERSION_CODE = 1;
   public static final String VERSION_NAME = "1.0";
   // Field from default config.
-  public static final String APP_IDENTIFIER = "your.rollnumber.0";
+  public static final String APP_IDENTIFIER = "2024111050.0";
   // Field from default config.
   public static final String FIREBASE_API_KEY = "AIzaSyDA-Q_aSveLCAhfGZ1H82BbT0kxfMw3whM";
   // Field from default config.

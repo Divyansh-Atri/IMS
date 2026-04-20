@@ -60,14 +60,18 @@ fun ExamsScreen(
     viewModel: ExamsViewModel = viewModel()
 ) {
     val showCreate = remember { mutableStateOf(false) }
+    val showDetail = remember { mutableStateOf(false) }
     val selectedFilter = remember { mutableStateOf("All") }
     var searchQuery by remember { mutableStateOf("") }
 
-    BackHandler(enabled = showCreate.value) {
+    BackHandler(enabled = showDetail.value) {
+        showDetail.value = false
+    }
+    BackHandler(enabled = showCreate.value && !showDetail.value) {
         viewModel.cancelEditing()
         showCreate.value = false
     }
-    BackHandler(enabled = !showCreate.value) {
+    BackHandler(enabled = !showCreate.value && !showDetail.value) {
         onBack()
     }
 
@@ -93,6 +97,12 @@ fun ExamsScreen(
                             showCreate.value = false
                         }
                     )
+                } else if (showDetail.value) {
+                    HiFiTopBar(
+                        title = "Exam Details & Results",
+                        showBack = true,
+                        onBack = { showDetail.value = false }
+                    )
                 } else {
                     Box(
                         modifier = Modifier
@@ -117,7 +127,8 @@ fun ExamsScreen(
                 }
             }
 
-            if (!showCreate.value) {
+            // ─── EXAM LIST ───
+            if (!showCreate.value && !showDetail.value) {
                 item {
                     OutlinedTextField(
                         value = searchQuery,
@@ -182,10 +193,9 @@ fun ExamsScreen(
                             }
                             Text("${exam.type}  ·  ${exam.date}", color = TextMuted)
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                ActionPill("View", Modifier.weight(1f)) { viewModel.selectExam(exam.id) }
-                                ActionPill("Results", Modifier.weight(1f)) {
+                                ActionPill("View / Results", Modifier.weight(2f)) {
                                     viewModel.selectExam(exam.id)
-                                    viewModel.publishResults()
+                                    showDetail.value = true
                                 }
                                 ActionPill("Edit", Modifier.weight(1f)) {
                                     viewModel.startEditingExam(exam.id)
@@ -195,7 +205,156 @@ fun ExamsScreen(
                         }
                     }
                 }
-            } else {
+            }
+
+            // ─── EXAM DETAIL & RESULTS PANEL ───
+            if (showDetail.value && viewModel.selectedExamId != null) {
+                val selectedExam = viewModel.exams.firstOrNull { it.id == viewModel.selectedExamId }
+
+                if (selectedExam != null) {
+                    // Exam info
+                    item {
+                        HiFiCard(shape = RoundedCornerShape(16.dp)) {
+                            Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text(selectedExam.title, color = TextHigh, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                                Text("${selectedExam.type}  ·  ${selectedExam.date}", color = TextMuted)
+                                Text("Components: ${selectedExam.components.joinToString { "${it.name} (${it.maxMarks}m, ${it.weightage}%)" }}", color = TextMuted, style = MaterialTheme.typography.bodySmall)
+                            }
+                        }
+                    }
+
+                    // Grade Ranges section
+                    item {
+                        HiFiCard(shape = RoundedCornerShape(16.dp)) {
+                            Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Text("Grade Ranges", color = TextHigh, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+
+                                if (viewModel.gradeRanges.isNotEmpty()) {
+                                    viewModel.gradeRanges.forEachIndexed { index, range ->
+                                        Row(
+                                            modifier = Modifier.fillMaxWidth(),
+                                            horizontalArrangement = Arrangement.SpaceBetween,
+                                            verticalAlignment = Alignment.CenterVertically
+                                        ) {
+                                            Text("${range.grade}: ${range.minPercent}% – ${range.maxPercent}%", color = TextMuted)
+                                            Box(
+                                                modifier = Modifier
+                                                    .background(Color(0xFFF25863).copy(alpha = 0.15f), RoundedCornerShape(6.dp))
+                                                    .clickable { viewModel.removeGradeRange(index) }
+                                                    .padding(horizontal = 8.dp, vertical = 4.dp)
+                                            ) {
+                                                Text("✕", color = Color(0xFFF25863), style = MaterialTheme.typography.bodySmall)
+                                            }
+                                        }
+                                    }
+                                } else {
+                                    Text("No grade ranges defined yet. Add ranges below.", color = TextMuted, style = MaterialTheme.typography.bodySmall)
+                                }
+
+                                Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth()) {
+                                    OutlinedTextField(
+                                        value = viewModel.gradeLabel,
+                                        onValueChange = { viewModel.gradeLabel = it },
+                                        label = { Text("Grade") },
+                                        modifier = Modifier.weight(1f),
+                                        singleLine = true
+                                    )
+                                    OutlinedTextField(
+                                        value = viewModel.gradeMinPercent,
+                                        onValueChange = { viewModel.gradeMinPercent = it.filter { c -> c.isDigit() } },
+                                        label = { Text("Min%") },
+                                        modifier = Modifier.weight(1f),
+                                        singleLine = true
+                                    )
+                                    OutlinedTextField(
+                                        value = viewModel.gradeMaxPercent,
+                                        onValueChange = { viewModel.gradeMaxPercent = it.filter { c -> c.isDigit() } },
+                                        label = { Text("Max%") },
+                                        modifier = Modifier.weight(1f),
+                                        singleLine = true
+                                    )
+                                }
+                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                    Button(onClick = { viewModel.addGradeRange() }, modifier = Modifier.weight(1f)) {
+                                        Text("Add Range", color = TextHigh)
+                                    }
+                                    Button(onClick = { viewModel.saveGradeRanges() }, modifier = Modifier.weight(1f)) {
+                                        Text("Save Ranges", color = TextHigh)
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    // Student marks entry
+                    item {
+                        HiFiCard(shape = RoundedCornerShape(16.dp)) {
+                            Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text("Enter Student Marks", color = TextHigh, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                                Text("Enter marks for each component per student.", color = TextMuted, style = MaterialTheme.typography.bodySmall)
+                            }
+                        }
+                    }
+
+                    items(viewModel.students.take(20), key = { it.id }) { student ->
+                        val marks = viewModel.marksByStudentId[student.id].orEmpty()
+                        HiFiCard(shape = RoundedCornerShape(12.dp)) {
+                            Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text("${student.name} (${student.rollNo})", color = TextHigh, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+                                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    selectedExam.components.forEachIndexed { idx, component ->
+                                        OutlinedTextField(
+                                            value = marks.getOrElse(idx) { "" },
+                                            onValueChange = { viewModel.updateStudentComponentMark(student.id, idx, it) },
+                                            label = { Text("${component.name} (/${component.maxMarks})", style = MaterialTheme.typography.bodySmall) },
+                                            modifier = Modifier.weight(1f),
+                                            singleLine = true
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    // Publish button
+                    item {
+                        Button(
+                            onClick = { viewModel.publishResults() },
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text("Publish Results", color = TextHigh)
+                        }
+                    }
+
+                    // Published results display
+                    if (viewModel.publishedResults.isNotEmpty()) {
+                        item {
+                            HiFiCard(shape = RoundedCornerShape(16.dp)) {
+                                Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                    Text("Published Results (${viewModel.publishedResults.size} students)", color = TextHigh, fontWeight = FontWeight.SemiBold)
+                                }
+                            }
+                        }
+                        items(viewModel.publishedResults, key = { "${it.examId}-${it.student.id}" }) { result ->
+                            val pass = result.grade != "F"
+                            HiFiCard(shape = RoundedCornerShape(10.dp)) {
+                                Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                                    Text(result.student.name, color = TextHigh, modifier = Modifier.weight(2f), style = MaterialTheme.typography.bodyMedium)
+                                    Text(result.student.rollNo, color = TextMuted, modifier = Modifier.weight(1f), style = MaterialTheme.typography.bodySmall)
+                                    Text("${result.percentage}%", color = if (pass) Color(0xFF3FD090) else Color(0xFFF5575C), modifier = Modifier.weight(1f), fontWeight = FontWeight.Bold)
+                                    Text(result.grade, color = TextHigh, modifier = Modifier.weight(1f), fontWeight = FontWeight.SemiBold)
+                                    Box(modifier = Modifier.weight(1f).background(if (pass) Color(0xFF183D31) else Color(0xFF43212A), RoundedCornerShape(8.dp)).padding(horizontal = 8.dp, vertical = 4.dp)) {
+                                        Text(if (pass) "Pass" else "Fail", color = if (pass) Color(0xFF3FD090) else Color(0xFFF57A86), style = MaterialTheme.typography.bodySmall)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // ─── CREATE/EDIT EXAM FORM ───
+            if (showCreate.value) {
                 item {
                     CreateField(
                         label = "Exam Title",

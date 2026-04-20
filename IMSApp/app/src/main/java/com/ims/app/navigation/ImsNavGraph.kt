@@ -11,11 +11,15 @@ import com.ims.app.ui.screens.AttendanceScreen
 import com.ims.app.ui.screens.AttendanceReportScreen
 import com.ims.app.ui.screens.DashboardScreen
 import com.ims.app.ui.screens.ExamsScreen
+import com.ims.app.ui.screens.InstituteOpsScreen
 import com.ims.app.ui.screens.LeaveManagementScreen
 import com.ims.app.ui.screens.NoticeBoardScreen
 import com.ims.app.ui.screens.ResultsScreen
 import com.ims.app.ui.screens.RoleLoginScreen
 import com.ims.app.ui.screens.SettingsScreen
+import com.ims.app.ui.screens.TimeTableScreen
+import com.ims.app.ui.screens.StudentListScreen
+import com.ims.app.ui.screens.AddStudentScreen
 import com.ims.app.ui.session.AppSession
 
 @Composable
@@ -53,7 +57,10 @@ fun ImsNavGraph(navController: NavHostController = rememberNavController()) {
                 onOpenResults = { navController.navigate(Screen.Results.route) },
                 onOpenNoticeBoard = { navController.navigate(Screen.NoticeBoard.route) },
                 onOpenLeaveManagement = { navController.navigate(Screen.LeaveManagement.route) },
+                onOpenInstituteOps = { navController.navigate(Screen.InstituteOps.route) },
                 onOpenSettings = { navController.navigate(Screen.Settings.route) },
+                onOpenTimeTable = { navController.navigate(Screen.TimeTable.route) },
+                onOpenStudentList = { navController.navigate(Screen.StudentList.route) },
                 onLogout = {
                     AppSession.currentUser = null
                     navController.navigate(Screen.Login.route) {
@@ -178,7 +185,7 @@ fun ImsNavGraph(navController: NavHostController = rememberNavController()) {
         }
         composable(Screen.LeaveManagement.route) {
             val user = AppSession.currentUser
-            if (user != null && user.role != UserRole.PARENT) {
+            if (user != null) {
                 LeaveManagementScreen(
                     currentUser = user,
                     onBack = { navController.popBackStack() }
@@ -186,7 +193,52 @@ fun ImsNavGraph(navController: NavHostController = rememberNavController()) {
             } else {
                 AccessDeniedScreen(
                     title = "Leave Access Restricted",
-                    message = "Leave workflow is available for Admin, Teacher, and Student roles.",
+                    message = "Please login to access leave management.",
+                    onBack = { navController.popBackStack() }
+                )
+            }
+        }
+        composable(Screen.InstituteOps.route) {
+            val user = AppSession.currentUser
+            if (user?.role == UserRole.ADMIN) {
+                InstituteOpsScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenHome = {
+                        navController.navigate(Screen.Dashboard.route) {
+                            launchSingleTop = true
+                        }
+                    },
+                    onOpenAttendance = { navController.navigate(Screen.Attendance.route) },
+                    onOpenExams = { navController.navigate(Screen.Exams.route) },
+                    onOpenProfile = { navController.navigate(Screen.Settings.route) }
+                )
+            } else {
+                AccessDeniedScreen(
+                    title = "Institute Operations Restricted",
+                    message = "Only Admin accounts can access courses, admissions, SMS, categories, and graduation controls.",
+                    onBack = { navController.popBackStack() }
+                )
+            }
+        }
+        composable(Screen.TimeTable.route) {
+            val user = AppSession.currentUser
+            if (user != null) {
+                TimeTableScreen(
+                    currentUser = user,
+                    onBack = { navController.popBackStack() },
+                    onOpenHome = {
+                        navController.navigate(Screen.Dashboard.route) {
+                            launchSingleTop = true
+                        }
+                    },
+                    onOpenAttendance = { navController.navigate(Screen.Attendance.route) },
+                    onOpenExams = { navController.navigate(Screen.Exams.route) },
+                    onOpenProfile = { navController.navigate(Screen.Settings.route) }
+                )
+            } else {
+                AccessDeniedScreen(
+                    title = "Access Denied",
+                    message = "Please login to access Time Table.",
                     onBack = { navController.popBackStack() }
                 )
             }
@@ -215,6 +267,53 @@ fun ImsNavGraph(navController: NavHostController = rememberNavController()) {
                 AccessDeniedScreen(
                     title = "Settings Access Restricted",
                     message = "Please login to open profile and settings.",
+                    onBack = { navController.popBackStack() }
+                )
+            }
+        }
+        composable(Screen.StudentList.route) {
+            val user = AppSession.currentUser
+            if (user != null) {
+                StudentListScreen(
+                    currentUser = user,
+                    onBack = { navController.popBackStack() },
+                    onOpenHome = {
+                        navController.navigate(Screen.Dashboard.route) {
+                            launchSingleTop = true
+                        }
+                    },
+                    onOpenAttendance = { navController.navigate(Screen.Attendance.route) },
+                    onOpenExams = { navController.navigate(Screen.Exams.route) },
+                    onOpenProfile = { navController.navigate(Screen.Settings.route) },
+                    onAddStudent = { navController.navigate(Screen.AddStudent.route) }
+                )
+            } else {
+                AccessDeniedScreen(
+                    title = "Access Denied",
+                    message = "Please login to access student list.",
+                    onBack = { navController.popBackStack() }
+                )
+            }
+        }
+        composable(Screen.AddStudent.route) {
+            val user = AppSession.currentUser
+            if (user != null) {
+                AddStudentScreen(
+                    currentUser = user,
+                    onBack = { navController.popBackStack() },
+                    onOpenHome = {
+                        navController.navigate(Screen.Dashboard.route) {
+                            launchSingleTop = true
+                        }
+                    },
+                    onOpenAttendance = { navController.navigate(Screen.Attendance.route) },
+                    onOpenExams = { navController.navigate(Screen.Exams.route) },
+                    onOpenProfile = { navController.navigate(Screen.Settings.route) }
+                )
+            } else {
+                AccessDeniedScreen(
+                    title = "Access Denied",
+                    message = "Please login to add students.",
                     onBack = { navController.popBackStack() }
                 )
             }

@@ -10,11 +10,16 @@ import com.ims.app.data.model.UserRole
 import com.ims.app.data.repository.FakeImsRepository
 import com.ims.app.ui.session.SessionUser
 
+import com.ims.app.data.model.SmsAlert
+
 class NoticeBoardViewModel(
     private val repository: FakeImsRepository = FakeImsRepository()
 ) : ViewModel() {
 
     var notices by mutableStateOf(emptyList<Notice>())
+        private set
+
+    var smsAlerts by mutableStateOf(emptyList<SmsAlert>())
         private set
 
     var title by mutableStateOf("")
@@ -29,6 +34,7 @@ class NoticeBoardViewModel(
 
     fun loadNotices() {
         notices = repository.getNotices()
+        smsAlerts = repository.getSmsAlerts()
     }
 
     fun postNotice(currentUser: SessionUser) {
@@ -46,7 +52,7 @@ class NoticeBoardViewModel(
             postedBy = currentUser.name,
             target = target.trim().ifBlank { "All" },
             priority = priority,
-            postedOn = "2026-04-18"
+            postedOn = java.time.LocalDate.now().toString()
         )
 
         title = ""

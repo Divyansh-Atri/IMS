@@ -14,9 +14,19 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.Button
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -30,6 +40,7 @@ import com.ims.app.ui.components.HiFiBottomTabBar
 import com.ims.app.ui.components.HiFiCard
 import com.ims.app.ui.session.SessionUser
 import com.ims.app.ui.theme.NightBackground
+import com.ims.app.ui.theme.NightSurfaceAlt
 import com.ims.app.ui.theme.TextHigh
 import com.ims.app.ui.theme.TextMuted
 import com.ims.app.ui.viewmodel.SettingsViewModel
@@ -69,10 +80,34 @@ fun SettingsScreen(
     }
 
     val instituteActions = when (currentUser.role) {
-        UserRole.ADMIN -> listOf("🏫" to "Institute Info", "📋" to "Grading System", "🕘" to "Time Zone / Currency")
-        UserRole.TEACHER -> listOf("🏫" to "Institute Info", "📋" to "Grading System", "🕘" to "Time Zone / Currency")
-        UserRole.STUDENT -> listOf("🏫" to "Institute Info", "📋" to "Grading Policy", "🕘" to "Academic Calendar")
-        UserRole.PARENT -> listOf("🏫" to "Institute Info", "📋" to "Grading Policy", "🕘" to "Academic Calendar")
+        UserRole.ADMIN -> listOf(
+            "🏫" to "Institute Info", 
+            "📋" to "Grading System", 
+            "🕘" to "Time Zone / Currency",
+            "📅" to "Academic Calendar",
+            "💸" to "Fee Structure",
+            "📜" to "User Policies"
+        )
+        UserRole.TEACHER -> listOf(
+            "🏫" to "Institute Info", 
+            "📋" to "Grading Policy", 
+            "�" to "Academic Calendar",
+            "📚" to "Class Schedule"
+        )
+        UserRole.STUDENT -> listOf(
+            "🏫" to "Institute Info", 
+            "📋" to "Grading Policy", 
+            "�" to "Academic Calendar",
+            "📚" to "Class Schedule",
+            "📝" to "Exam Schedule"
+        )
+        UserRole.PARENT -> listOf(
+            "🏫" to "Institute Info", 
+            "📋" to "Grading Policy", 
+            "�" to "Academic Calendar",
+            "💸" to "Fee Details",
+            "📞" to "Contact Info"
+        )
     }
 
     Box(
@@ -156,6 +191,139 @@ fun SettingsScreen(
             instituteActions.forEach { (icon, title) ->
                 item {
                     ProfileAction(icon, title)
+                }
+            }
+
+            item {
+                HiFiCard(shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth()) {
+                    Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Text("Language & Region", color = TextHigh, style = MaterialTheme.typography.titleMedium)
+                        OutlinedTextField(
+                            value = viewModel.selectedLanguage,
+                            onValueChange = viewModel::updateLanguage,
+                            label = { Text("Language") },
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(12.dp),
+                            colors = OutlinedTextFieldDefaults.colors(
+                                focusedContainerColor = NightSurfaceAlt,
+                                unfocusedContainerColor = NightSurfaceAlt,
+                                focusedTextColor = TextHigh,
+                                unfocusedTextColor = TextHigh
+                            )
+                        )
+                        OutlinedTextField(
+                            value = viewModel.selectedCountry,
+                            onValueChange = viewModel::updateCountry,
+                            label = { Text("Country") },
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(12.dp),
+                            colors = OutlinedTextFieldDefaults.colors(
+                                focusedContainerColor = NightSurfaceAlt,
+                                unfocusedContainerColor = NightSurfaceAlt,
+                                focusedTextColor = TextHigh,
+                                unfocusedTextColor = TextHigh
+                            )
+                        )
+                        OutlinedTextField(
+                            value = viewModel.selectedCurrency,
+                            onValueChange = viewModel::updateCurrency,
+                            label = { Text("Currency") },
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(12.dp),
+                            colors = OutlinedTextFieldDefaults.colors(
+                                focusedContainerColor = NightSurfaceAlt,
+                                unfocusedContainerColor = NightSurfaceAlt,
+                                focusedTextColor = TextHigh,
+                                unfocusedTextColor = TextHigh
+                            )
+                        )
+                        Box {
+                            var showTimeZoneMenu by remember { mutableStateOf(false) }
+                            val commonTimeZones = listOf(
+                                "Asia/Kolkata",
+                                "America/New_York",
+                                "America/Los_Angeles",
+                                "Europe/London",
+                                "Europe/Paris",
+                                "Asia/Tokyo",
+                                "Asia/Shanghai",
+                                "Australia/Sydney",
+                                "America/Chicago",
+                                "Europe/Berlin",
+                                "Asia/Dubai",
+                                "America/Toronto"
+                            )
+                            
+                            Button(
+                                onClick = { showTimeZoneMenu = true },
+                                modifier = Modifier.fillMaxWidth(),
+                                colors = androidx.compose.material3.ButtonDefaults.buttonColors(
+                                    containerColor = NightSurfaceAlt,
+                                    contentColor = TextHigh
+                                )
+                            ) {
+                                Text("Time Zone: ${viewModel.selectedTimeZone}")
+                            }
+                            
+                            DropdownMenu(
+                                expanded = showTimeZoneMenu,
+                                onDismissRequest = { showTimeZoneMenu = false }
+                            ) {
+                                commonTimeZones.forEach { timeZone ->
+                                    DropdownMenuItem(
+                                        text = { Text(timeZone) },
+                                        onClick = {
+                                            viewModel.updateTimeZone(timeZone)
+                                            showTimeZoneMenu = false
+                                        }
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            if (currentUser.role == UserRole.ADMIN) {
+                item {
+                    HiFiCard(shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth()) {
+                        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                            Text("General Configuration", color = TextHigh, style = MaterialTheme.typography.titleMedium)
+                            OutlinedTextField(
+                                value = viewModel.selectedGradingPolicy,
+                                onValueChange = viewModel::updateGradingPolicy,
+                                label = { Text("Grading System") },
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(12.dp),
+                                colors = OutlinedTextFieldDefaults.colors(
+                                    focusedContainerColor = NightSurfaceAlt,
+                                    unfocusedContainerColor = NightSurfaceAlt,
+                                    focusedTextColor = TextHigh,
+                                    unfocusedTextColor = TextHigh
+                                )
+                            )
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
+                            ) {
+                                Text("Automatic Unique IDs", color = TextHigh)
+                                Switch(
+                                    checked = viewModel.autoUniqueIdsEnabled,
+                                    onCheckedChange = viewModel::updateAutoUniqueIds
+                                )
+                            }
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Button(onClick = viewModel::generateStudentId) {
+                                    Text("Generate Student ID")
+                                }
+                                Text(viewModel.lastGeneratedStudentId, color = TextMuted, modifier = Modifier.padding(top = 12.dp))
+                            }
+                            OutlinedButton(onClick = viewModel::saveSettings, modifier = Modifier.fillMaxWidth()) {
+                                Text("Save Configuration", color = TextHigh)
+                            }
+                        }
+                    }
                 }
             }
 

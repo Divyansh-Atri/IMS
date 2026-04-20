@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -49,6 +48,7 @@ fun RoleLoginScreen(
     onLoginSuccess: () -> Unit
 ) {
     val repository = remember { FakeImsRepository() }
+    val latestNews = remember { repository.getDashboardNews().take(4) }
 
     var selectedRole by remember { mutableStateOf(UserRole.STUDENT) }
     var name by remember { mutableStateOf("") }
@@ -281,6 +281,17 @@ fun RoleLoginScreen(
                     modifier = Modifier.fillMaxWidth(),
                     style = MaterialTheme.typography.bodySmall
                 )
+            }
+
+            item {
+                HiFiCard {
+                    Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text("Latest News", color = TextHigh, style = MaterialTheme.typography.titleMedium)
+                        latestNews.forEach { news ->
+                            Text("• ${news.title} (${news.postedOn})", color = TextMuted, style = MaterialTheme.typography.bodySmall)
+                        }
+                    }
+                }
             }
 
             item {

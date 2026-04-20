@@ -9,384 +9,384 @@
 9        android:targetSdkVersion="34" />
 10
 11    <uses-permission android:name="android.permission.INTERNET" />
-11-->/home/bhavya/DASS/Assignments/Assignment 3/assignment-3-team/IMSApp/app/src/main/AndroidManifest.xml:4:5-67
-11-->/home/bhavya/DASS/Assignments/Assignment 3/assignment-3-team/IMSApp/app/src/main/AndroidManifest.xml:4:22-64
+11-->/home/divyansh/Semester4/dass/Assignment/assignment3/ass3/IMSApp/app/src/main/AndroidManifest.xml:4:5-67
+11-->/home/divyansh/Semester4/dass/Assignment/assignment3/ass3/IMSApp/app/src/main/AndroidManifest.xml:4:22-64
 12    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-12-->[com.google.firebase:firebase-auth:23.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:26:5-79
-12-->[com.google.firebase:firebase-auth:23.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:26:22-76
+12-->[com.google.firebase:firebase-auth:23.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:26:5-79
+12-->[com.google.firebase:firebase-auth:23.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:26:22-76
 13    <uses-permission android:name="com.google.android.providers.gsf.permission.READ_GSERVICES" />
-13-->[com.google.android.recaptcha:recaptcha:18.5.1] /home/bhavya/.gradle/caches/9.4.1/transforms/3678e30494ab6ef3cc316595ff985951/transformed/recaptcha-18.5.1/AndroidManifest.xml:9:5-98
-13-->[com.google.android.recaptcha:recaptcha:18.5.1] /home/bhavya/.gradle/caches/9.4.1/transforms/3678e30494ab6ef3cc316595ff985951/transformed/recaptcha-18.5.1/AndroidManifest.xml:9:22-95
+13-->[com.google.android.recaptcha:recaptcha:18.5.1] /home/divyansh/.gradle/caches/9.4.1/transforms/3678e30494ab6ef3cc316595ff985951/transformed/recaptcha-18.5.1/AndroidManifest.xml:9:5-98
+13-->[com.google.android.recaptcha:recaptcha:18.5.1] /home/divyansh/.gradle/caches/9.4.1/transforms/3678e30494ab6ef3cc316595ff985951/transformed/recaptcha-18.5.1/AndroidManifest.xml:9:22-95
 14
 15    <permission
-15-->[androidx.core:core:1.13.1] /home/bhavya/.gradle/caches/9.4.1/transforms/9fdf11ac0f731282705af44ea6c4d607/transformed/core-1.13.1/AndroidManifest.xml:22:5-24:47
+15-->[androidx.core:core:1.13.1] /home/divyansh/.gradle/caches/9.4.1/transforms/9fdf11ac0f731282705af44ea6c4d607/transformed/core-1.13.1/AndroidManifest.xml:22:5-24:47
 16        android:name="IMS.assignment.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-16-->[androidx.core:core:1.13.1] /home/bhavya/.gradle/caches/9.4.1/transforms/9fdf11ac0f731282705af44ea6c4d607/transformed/core-1.13.1/AndroidManifest.xml:23:9-81
+16-->[androidx.core:core:1.13.1] /home/divyansh/.gradle/caches/9.4.1/transforms/9fdf11ac0f731282705af44ea6c4d607/transformed/core-1.13.1/AndroidManifest.xml:23:9-81
 17        android:protectionLevel="signature" />
-17-->[androidx.core:core:1.13.1] /home/bhavya/.gradle/caches/9.4.1/transforms/9fdf11ac0f731282705af44ea6c4d607/transformed/core-1.13.1/AndroidManifest.xml:24:9-44
+17-->[androidx.core:core:1.13.1] /home/divyansh/.gradle/caches/9.4.1/transforms/9fdf11ac0f731282705af44ea6c4d607/transformed/core-1.13.1/AndroidManifest.xml:24:9-44
 18
 19    <uses-permission android:name="IMS.assignment.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
-19-->[androidx.core:core:1.13.1] /home/bhavya/.gradle/caches/9.4.1/transforms/9fdf11ac0f731282705af44ea6c4d607/transformed/core-1.13.1/AndroidManifest.xml:26:5-97
-19-->[androidx.core:core:1.13.1] /home/bhavya/.gradle/caches/9.4.1/transforms/9fdf11ac0f731282705af44ea6c4d607/transformed/core-1.13.1/AndroidManifest.xml:26:22-94
+19-->[androidx.core:core:1.13.1] /home/divyansh/.gradle/caches/9.4.1/transforms/9fdf11ac0f731282705af44ea6c4d607/transformed/core-1.13.1/AndroidManifest.xml:26:5-97
+19-->[androidx.core:core:1.13.1] /home/divyansh/.gradle/caches/9.4.1/transforms/9fdf11ac0f731282705af44ea6c4d607/transformed/core-1.13.1/AndroidManifest.xml:26:22-94
 20
 21    <application
-21-->/home/bhavya/DASS/Assignments/Assignment 3/assignment-3-team/IMSApp/app/src/main/AndroidManifest.xml:6:5-21:19
+21-->/home/divyansh/Semester4/dass/Assignment/assignment3/ass3/IMSApp/app/src/main/AndroidManifest.xml:6:5-21:19
 22        android:name="com.ims.app.ImsApplication"
-22-->/home/bhavya/DASS/Assignments/Assignment 3/assignment-3-team/IMSApp/app/src/main/AndroidManifest.xml:7:9-39
+22-->/home/divyansh/Semester4/dass/Assignment/assignment3/ass3/IMSApp/app/src/main/AndroidManifest.xml:7:9-39
 23        android:allowBackup="true"
-23-->/home/bhavya/DASS/Assignments/Assignment 3/assignment-3-team/IMSApp/app/src/main/AndroidManifest.xml:8:9-35
+23-->/home/divyansh/Semester4/dass/Assignment/assignment3/ass3/IMSApp/app/src/main/AndroidManifest.xml:8:9-35
 24        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
-24-->[androidx.core:core:1.13.1] /home/bhavya/.gradle/caches/9.4.1/transforms/9fdf11ac0f731282705af44ea6c4d607/transformed/core-1.13.1/AndroidManifest.xml:28:18-86
+24-->[androidx.core:core:1.13.1] /home/divyansh/.gradle/caches/9.4.1/transforms/9fdf11ac0f731282705af44ea6c4d607/transformed/core-1.13.1/AndroidManifest.xml:28:18-86
 25        android:debuggable="true"
 26        android:extractNativeLibs="false"
 27        android:label="IMS App"
-27-->/home/bhavya/DASS/Assignments/Assignment 3/assignment-3-team/IMSApp/app/src/main/AndroidManifest.xml:9:9-32
+27-->/home/divyansh/Semester4/dass/Assignment/assignment3/ass3/IMSApp/app/src/main/AndroidManifest.xml:9:9-32
 28        android:supportsRtl="true"
-28-->/home/bhavya/DASS/Assignments/Assignment 3/assignment-3-team/IMSApp/app/src/main/AndroidManifest.xml:10:9-35
+28-->/home/divyansh/Semester4/dass/Assignment/assignment3/ass3/IMSApp/app/src/main/AndroidManifest.xml:10:9-35
 29        android:theme="@style/Theme.Material3.DayNight.NoActionBar" >
-29-->/home/bhavya/DASS/Assignments/Assignment 3/assignment-3-team/IMSApp/app/src/main/AndroidManifest.xml:11:9-68
+29-->/home/divyansh/Semester4/dass/Assignment/assignment3/ass3/IMSApp/app/src/main/AndroidManifest.xml:11:9-68
 30        <activity
-30-->/home/bhavya/DASS/Assignments/Assignment 3/assignment-3-team/IMSApp/app/src/main/AndroidManifest.xml:12:9-20:20
+30-->/home/divyansh/Semester4/dass/Assignment/assignment3/ass3/IMSApp/app/src/main/AndroidManifest.xml:12:9-20:20
 31            android:name="com.ims.app.MainActivity"
-31-->/home/bhavya/DASS/Assignments/Assignment 3/assignment-3-team/IMSApp/app/src/main/AndroidManifest.xml:13:13-41
+31-->/home/divyansh/Semester4/dass/Assignment/assignment3/ass3/IMSApp/app/src/main/AndroidManifest.xml:13:13-41
 32            android:exported="true" >
-32-->/home/bhavya/DASS/Assignments/Assignment 3/assignment-3-team/IMSApp/app/src/main/AndroidManifest.xml:14:13-36
+32-->/home/divyansh/Semester4/dass/Assignment/assignment3/ass3/IMSApp/app/src/main/AndroidManifest.xml:14:13-36
 33            <intent-filter>
-33-->/home/bhavya/DASS/Assignments/Assignment 3/assignment-3-team/IMSApp/app/src/main/AndroidManifest.xml:15:13-19:29
+33-->/home/divyansh/Semester4/dass/Assignment/assignment3/ass3/IMSApp/app/src/main/AndroidManifest.xml:15:13-19:29
 34                <action android:name="android.intent.action.MAIN" />
-34-->/home/bhavya/DASS/Assignments/Assignment 3/assignment-3-team/IMSApp/app/src/main/AndroidManifest.xml:16:17-69
-34-->/home/bhavya/DASS/Assignments/Assignment 3/assignment-3-team/IMSApp/app/src/main/AndroidManifest.xml:16:25-66
+34-->/home/divyansh/Semester4/dass/Assignment/assignment3/ass3/IMSApp/app/src/main/AndroidManifest.xml:16:17-69
+34-->/home/divyansh/Semester4/dass/Assignment/assignment3/ass3/IMSApp/app/src/main/AndroidManifest.xml:16:25-66
 35
 36                <category android:name="android.intent.category.LAUNCHER" />
-36-->/home/bhavya/DASS/Assignments/Assignment 3/assignment-3-team/IMSApp/app/src/main/AndroidManifest.xml:18:17-77
-36-->/home/bhavya/DASS/Assignments/Assignment 3/assignment-3-team/IMSApp/app/src/main/AndroidManifest.xml:18:27-74
+36-->/home/divyansh/Semester4/dass/Assignment/assignment3/ass3/IMSApp/app/src/main/AndroidManifest.xml:18:17-77
+36-->/home/divyansh/Semester4/dass/Assignment/assignment3/ass3/IMSApp/app/src/main/AndroidManifest.xml:18:27-74
 37            </intent-filter>
 38        </activity>
 39        <activity
-39-->[androidx.compose.ui:ui-tooling-android:1.7.0] /home/bhavya/.gradle/caches/9.4.1/transforms/0c10d0f95b5c7bfae6baac2a3c0bb056/transformed/ui-tooling-release/AndroidManifest.xml:23:9-25:39
+39-->[androidx.compose.ui:ui-tooling-android:1.7.0] /home/divyansh/.gradle/caches/9.4.1/transforms/0c10d0f95b5c7bfae6baac2a3c0bb056/transformed/ui-tooling-release/AndroidManifest.xml:23:9-25:39
 40            android:name="androidx.compose.ui.tooling.PreviewActivity"
-40-->[androidx.compose.ui:ui-tooling-android:1.7.0] /home/bhavya/.gradle/caches/9.4.1/transforms/0c10d0f95b5c7bfae6baac2a3c0bb056/transformed/ui-tooling-release/AndroidManifest.xml:24:13-71
+40-->[androidx.compose.ui:ui-tooling-android:1.7.0] /home/divyansh/.gradle/caches/9.4.1/transforms/0c10d0f95b5c7bfae6baac2a3c0bb056/transformed/ui-tooling-release/AndroidManifest.xml:24:13-71
 41            android:exported="true" />
-41-->[androidx.compose.ui:ui-tooling-android:1.7.0] /home/bhavya/.gradle/caches/9.4.1/transforms/0c10d0f95b5c7bfae6baac2a3c0bb056/transformed/ui-tooling-release/AndroidManifest.xml:25:13-36
+41-->[androidx.compose.ui:ui-tooling-android:1.7.0] /home/divyansh/.gradle/caches/9.4.1/transforms/0c10d0f95b5c7bfae6baac2a3c0bb056/transformed/ui-tooling-release/AndroidManifest.xml:25:13-36
 42        <activity
-42-->[androidx.compose.ui:ui-test-manifest:1.7.0] /home/bhavya/.gradle/caches/9.4.1/transforms/ee892effaa31717da619ce6e5f4b4a50/transformed/ui-test-manifest-1.7.0/AndroidManifest.xml:23:9-25:39
+42-->[androidx.compose.ui:ui-test-manifest:1.7.0] /home/divyansh/.gradle/caches/9.4.1/transforms/ee892effaa31717da619ce6e5f4b4a50/transformed/ui-test-manifest-1.7.0/AndroidManifest.xml:23:9-25:39
 43            android:name="androidx.activity.ComponentActivity"
-43-->[androidx.compose.ui:ui-test-manifest:1.7.0] /home/bhavya/.gradle/caches/9.4.1/transforms/ee892effaa31717da619ce6e5f4b4a50/transformed/ui-test-manifest-1.7.0/AndroidManifest.xml:24:13-63
+43-->[androidx.compose.ui:ui-test-manifest:1.7.0] /home/divyansh/.gradle/caches/9.4.1/transforms/ee892effaa31717da619ce6e5f4b4a50/transformed/ui-test-manifest-1.7.0/AndroidManifest.xml:24:13-63
 44            android:exported="true" />
-44-->[androidx.compose.ui:ui-test-manifest:1.7.0] /home/bhavya/.gradle/caches/9.4.1/transforms/ee892effaa31717da619ce6e5f4b4a50/transformed/ui-test-manifest-1.7.0/AndroidManifest.xml:25:13-36
+44-->[androidx.compose.ui:ui-test-manifest:1.7.0] /home/divyansh/.gradle/caches/9.4.1/transforms/ee892effaa31717da619ce6e5f4b4a50/transformed/ui-test-manifest-1.7.0/AndroidManifest.xml:25:13-36
 45
 46        <service
-46-->[com.google.firebase:firebase-auth-ktx:23.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/045f480973b3ba9d75df2150a327475f/transformed/firebase-auth-ktx-23.1.0/AndroidManifest.xml:8:9-14:19
+46-->[com.google.firebase:firebase-auth-ktx:23.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/045f480973b3ba9d75df2150a327475f/transformed/firebase-auth-ktx-23.1.0/AndroidManifest.xml:8:9-14:19
 47            android:name="com.google.firebase.components.ComponentDiscoveryService"
-47-->[com.google.firebase:firebase-auth-ktx:23.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/045f480973b3ba9d75df2150a327475f/transformed/firebase-auth-ktx-23.1.0/AndroidManifest.xml:9:13-84
+47-->[com.google.firebase:firebase-auth-ktx:23.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/045f480973b3ba9d75df2150a327475f/transformed/firebase-auth-ktx-23.1.0/AndroidManifest.xml:9:13-84
 48            android:directBootAware="true"
-48-->[com.google.firebase:firebase-common:21.0.0] /home/bhavya/.gradle/caches/9.4.1/transforms/d1b0679d3079fb1eaa2687e2503f183e/transformed/firebase-common-21.0.0/AndroidManifest.xml:32:13-43
+48-->[com.google.firebase:firebase-common:21.0.0] /home/divyansh/.gradle/caches/9.4.1/transforms/d1b0679d3079fb1eaa2687e2503f183e/transformed/firebase-common-21.0.0/AndroidManifest.xml:32:13-43
 49            android:exported="false" >
-49-->[com.google.firebase:firebase-auth-ktx:23.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/045f480973b3ba9d75df2150a327475f/transformed/firebase-auth-ktx-23.1.0/AndroidManifest.xml:10:13-37
+49-->[com.google.firebase:firebase-auth-ktx:23.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/045f480973b3ba9d75df2150a327475f/transformed/firebase-auth-ktx-23.1.0/AndroidManifest.xml:10:13-37
 50            <meta-data
-50-->[com.google.firebase:firebase-auth-ktx:23.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/045f480973b3ba9d75df2150a327475f/transformed/firebase-auth-ktx-23.1.0/AndroidManifest.xml:11:13-13:85
+50-->[com.google.firebase:firebase-auth-ktx:23.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/045f480973b3ba9d75df2150a327475f/transformed/firebase-auth-ktx-23.1.0/AndroidManifest.xml:11:13-13:85
 51                android:name="com.google.firebase.components:com.google.firebase.auth.ktx.FirebaseAuthLegacyRegistrar"
-51-->[com.google.firebase:firebase-auth-ktx:23.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/045f480973b3ba9d75df2150a327475f/transformed/firebase-auth-ktx-23.1.0/AndroidManifest.xml:12:17-119
+51-->[com.google.firebase:firebase-auth-ktx:23.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/045f480973b3ba9d75df2150a327475f/transformed/firebase-auth-ktx-23.1.0/AndroidManifest.xml:12:17-119
 52                android:value="com.google.firebase.components.ComponentRegistrar" />
-52-->[com.google.firebase:firebase-auth-ktx:23.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/045f480973b3ba9d75df2150a327475f/transformed/firebase-auth-ktx-23.1.0/AndroidManifest.xml:13:17-82
+52-->[com.google.firebase:firebase-auth-ktx:23.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/045f480973b3ba9d75df2150a327475f/transformed/firebase-auth-ktx-23.1.0/AndroidManifest.xml:13:17-82
 53            <meta-data
-53-->[com.google.firebase:firebase-auth:23.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:69:13-71:85
+53-->[com.google.firebase:firebase-auth:23.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:69:13-71:85
 54                android:name="com.google.firebase.components:com.google.firebase.auth.FirebaseAuthRegistrar"
-54-->[com.google.firebase:firebase-auth:23.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:70:17-109
+54-->[com.google.firebase:firebase-auth:23.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:70:17-109
 55                android:value="com.google.firebase.components.ComponentRegistrar" />
-55-->[com.google.firebase:firebase-auth:23.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:71:17-82
+55-->[com.google.firebase:firebase-auth:23.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:71:17-82
 56            <meta-data
-56-->[com.google.firebase:firebase-storage-ktx:21.0.1] /home/bhavya/.gradle/caches/9.4.1/transforms/97c65903d8d9fb1fdc5ee505c8cadac6/transformed/firebase-storage-ktx-21.0.1/AndroidManifest.xml:12:13-14:85
+56-->[com.google.firebase:firebase-storage-ktx:21.0.1] /home/divyansh/.gradle/caches/9.4.1/transforms/97c65903d8d9fb1fdc5ee505c8cadac6/transformed/firebase-storage-ktx-21.0.1/AndroidManifest.xml:12:13-14:85
 57                android:name="com.google.firebase.components:com.google.firebase.storage.ktx.FirebaseStorageLegacyRegistrar"
-57-->[com.google.firebase:firebase-storage-ktx:21.0.1] /home/bhavya/.gradle/caches/9.4.1/transforms/97c65903d8d9fb1fdc5ee505c8cadac6/transformed/firebase-storage-ktx-21.0.1/AndroidManifest.xml:13:17-125
+57-->[com.google.firebase:firebase-storage-ktx:21.0.1] /home/divyansh/.gradle/caches/9.4.1/transforms/97c65903d8d9fb1fdc5ee505c8cadac6/transformed/firebase-storage-ktx-21.0.1/AndroidManifest.xml:13:17-125
 58                android:value="com.google.firebase.components.ComponentRegistrar" />
-58-->[com.google.firebase:firebase-storage-ktx:21.0.1] /home/bhavya/.gradle/caches/9.4.1/transforms/97c65903d8d9fb1fdc5ee505c8cadac6/transformed/firebase-storage-ktx-21.0.1/AndroidManifest.xml:14:17-82
+58-->[com.google.firebase:firebase-storage-ktx:21.0.1] /home/divyansh/.gradle/caches/9.4.1/transforms/97c65903d8d9fb1fdc5ee505c8cadac6/transformed/firebase-storage-ktx-21.0.1/AndroidManifest.xml:14:17-82
 59            <meta-data
-59-->[com.google.firebase:firebase-firestore-ktx:25.1.1] /home/bhavya/.gradle/caches/9.4.1/transforms/b2a6e8bc1dddc44b32a5b90759f47aba/transformed/firebase-firestore-ktx-25.1.1/AndroidManifest.xml:12:13-14:85
+59-->[com.google.firebase:firebase-firestore-ktx:25.1.1] /home/divyansh/.gradle/caches/9.4.1/transforms/b2a6e8bc1dddc44b32a5b90759f47aba/transformed/firebase-firestore-ktx-25.1.1/AndroidManifest.xml:12:13-14:85
 60                android:name="com.google.firebase.components:com.google.firebase.firestore.ktx.FirebaseFirestoreLegacyRegistrar"
-60-->[com.google.firebase:firebase-firestore-ktx:25.1.1] /home/bhavya/.gradle/caches/9.4.1/transforms/b2a6e8bc1dddc44b32a5b90759f47aba/transformed/firebase-firestore-ktx-25.1.1/AndroidManifest.xml:13:17-129
+60-->[com.google.firebase:firebase-firestore-ktx:25.1.1] /home/divyansh/.gradle/caches/9.4.1/transforms/b2a6e8bc1dddc44b32a5b90759f47aba/transformed/firebase-firestore-ktx-25.1.1/AndroidManifest.xml:13:17-129
 61                android:value="com.google.firebase.components.ComponentRegistrar" />
-61-->[com.google.firebase:firebase-firestore-ktx:25.1.1] /home/bhavya/.gradle/caches/9.4.1/transforms/b2a6e8bc1dddc44b32a5b90759f47aba/transformed/firebase-firestore-ktx-25.1.1/AndroidManifest.xml:14:17-82
+61-->[com.google.firebase:firebase-firestore-ktx:25.1.1] /home/divyansh/.gradle/caches/9.4.1/transforms/b2a6e8bc1dddc44b32a5b90759f47aba/transformed/firebase-firestore-ktx-25.1.1/AndroidManifest.xml:14:17-82
 62            <meta-data
-62-->[com.google.firebase:firebase-storage:21.0.1] /home/bhavya/.gradle/caches/9.4.1/transforms/c6a6cfb640c9b7046c9b7cc01ff411b9/transformed/firebase-storage-21.0.1/AndroidManifest.xml:30:13-32:85
+62-->[com.google.firebase:firebase-storage:21.0.1] /home/divyansh/.gradle/caches/9.4.1/transforms/c6a6cfb640c9b7046c9b7cc01ff411b9/transformed/firebase-storage-21.0.1/AndroidManifest.xml:30:13-32:85
 63                android:name="com.google.firebase.components:com.google.firebase.storage.FirebaseStorageKtxRegistrar"
-63-->[com.google.firebase:firebase-storage:21.0.1] /home/bhavya/.gradle/caches/9.4.1/transforms/c6a6cfb640c9b7046c9b7cc01ff411b9/transformed/firebase-storage-21.0.1/AndroidManifest.xml:31:17-118
+63-->[com.google.firebase:firebase-storage:21.0.1] /home/divyansh/.gradle/caches/9.4.1/transforms/c6a6cfb640c9b7046c9b7cc01ff411b9/transformed/firebase-storage-21.0.1/AndroidManifest.xml:31:17-118
 64                android:value="com.google.firebase.components.ComponentRegistrar" />
-64-->[com.google.firebase:firebase-storage:21.0.1] /home/bhavya/.gradle/caches/9.4.1/transforms/c6a6cfb640c9b7046c9b7cc01ff411b9/transformed/firebase-storage-21.0.1/AndroidManifest.xml:32:17-82
+64-->[com.google.firebase:firebase-storage:21.0.1] /home/divyansh/.gradle/caches/9.4.1/transforms/c6a6cfb640c9b7046c9b7cc01ff411b9/transformed/firebase-storage-21.0.1/AndroidManifest.xml:32:17-82
 65            <meta-data
-65-->[com.google.firebase:firebase-storage:21.0.1] /home/bhavya/.gradle/caches/9.4.1/transforms/c6a6cfb640c9b7046c9b7cc01ff411b9/transformed/firebase-storage-21.0.1/AndroidManifest.xml:33:13-35:85
+65-->[com.google.firebase:firebase-storage:21.0.1] /home/divyansh/.gradle/caches/9.4.1/transforms/c6a6cfb640c9b7046c9b7cc01ff411b9/transformed/firebase-storage-21.0.1/AndroidManifest.xml:33:13-35:85
 66                android:name="com.google.firebase.components:com.google.firebase.storage.StorageRegistrar"
-66-->[com.google.firebase:firebase-storage:21.0.1] /home/bhavya/.gradle/caches/9.4.1/transforms/c6a6cfb640c9b7046c9b7cc01ff411b9/transformed/firebase-storage-21.0.1/AndroidManifest.xml:34:17-107
+66-->[com.google.firebase:firebase-storage:21.0.1] /home/divyansh/.gradle/caches/9.4.1/transforms/c6a6cfb640c9b7046c9b7cc01ff411b9/transformed/firebase-storage-21.0.1/AndroidManifest.xml:34:17-107
 67                android:value="com.google.firebase.components.ComponentRegistrar" />
-67-->[com.google.firebase:firebase-storage:21.0.1] /home/bhavya/.gradle/caches/9.4.1/transforms/c6a6cfb640c9b7046c9b7cc01ff411b9/transformed/firebase-storage-21.0.1/AndroidManifest.xml:35:17-82
+67-->[com.google.firebase:firebase-storage:21.0.1] /home/divyansh/.gradle/caches/9.4.1/transforms/c6a6cfb640c9b7046c9b7cc01ff411b9/transformed/firebase-storage-21.0.1/AndroidManifest.xml:35:17-82
 68            <meta-data
-68-->[com.google.firebase:firebase-firestore:25.1.1] /home/bhavya/.gradle/caches/9.4.1/transforms/87a1ad7b45fd8eebb98086b876ad83a8/transformed/firebase-firestore-25.1.1/AndroidManifest.xml:17:13-19:85
+68-->[com.google.firebase:firebase-firestore:25.1.1] /home/divyansh/.gradle/caches/9.4.1/transforms/87a1ad7b45fd8eebb98086b876ad83a8/transformed/firebase-firestore-25.1.1/AndroidManifest.xml:17:13-19:85
 69                android:name="com.google.firebase.components:com.google.firebase.firestore.FirebaseFirestoreKtxRegistrar"
-69-->[com.google.firebase:firebase-firestore:25.1.1] /home/bhavya/.gradle/caches/9.4.1/transforms/87a1ad7b45fd8eebb98086b876ad83a8/transformed/firebase-firestore-25.1.1/AndroidManifest.xml:18:17-122
+69-->[com.google.firebase:firebase-firestore:25.1.1] /home/divyansh/.gradle/caches/9.4.1/transforms/87a1ad7b45fd8eebb98086b876ad83a8/transformed/firebase-firestore-25.1.1/AndroidManifest.xml:18:17-122
 70                android:value="com.google.firebase.components.ComponentRegistrar" />
-70-->[com.google.firebase:firebase-firestore:25.1.1] /home/bhavya/.gradle/caches/9.4.1/transforms/87a1ad7b45fd8eebb98086b876ad83a8/transformed/firebase-firestore-25.1.1/AndroidManifest.xml:19:17-82
+70-->[com.google.firebase:firebase-firestore:25.1.1] /home/divyansh/.gradle/caches/9.4.1/transforms/87a1ad7b45fd8eebb98086b876ad83a8/transformed/firebase-firestore-25.1.1/AndroidManifest.xml:19:17-82
 71            <meta-data
-71-->[com.google.firebase:firebase-firestore:25.1.1] /home/bhavya/.gradle/caches/9.4.1/transforms/87a1ad7b45fd8eebb98086b876ad83a8/transformed/firebase-firestore-25.1.1/AndroidManifest.xml:20:13-22:85
+71-->[com.google.firebase:firebase-firestore:25.1.1] /home/divyansh/.gradle/caches/9.4.1/transforms/87a1ad7b45fd8eebb98086b876ad83a8/transformed/firebase-firestore-25.1.1/AndroidManifest.xml:20:13-22:85
 72                android:name="com.google.firebase.components:com.google.firebase.firestore.FirestoreRegistrar"
-72-->[com.google.firebase:firebase-firestore:25.1.1] /home/bhavya/.gradle/caches/9.4.1/transforms/87a1ad7b45fd8eebb98086b876ad83a8/transformed/firebase-firestore-25.1.1/AndroidManifest.xml:21:17-111
+72-->[com.google.firebase:firebase-firestore:25.1.1] /home/divyansh/.gradle/caches/9.4.1/transforms/87a1ad7b45fd8eebb98086b876ad83a8/transformed/firebase-firestore-25.1.1/AndroidManifest.xml:21:17-111
 73                android:value="com.google.firebase.components.ComponentRegistrar" />
-73-->[com.google.firebase:firebase-firestore:25.1.1] /home/bhavya/.gradle/caches/9.4.1/transforms/87a1ad7b45fd8eebb98086b876ad83a8/transformed/firebase-firestore-25.1.1/AndroidManifest.xml:22:17-82
+73-->[com.google.firebase:firebase-firestore:25.1.1] /home/divyansh/.gradle/caches/9.4.1/transforms/87a1ad7b45fd8eebb98086b876ad83a8/transformed/firebase-firestore-25.1.1/AndroidManifest.xml:22:17-82
 74            <meta-data
-74-->[com.google.firebase:firebase-appcheck:18.0.0] /home/bhavya/.gradle/caches/9.4.1/transforms/36083a99929c5b8509af84426e9d71db/transformed/firebase-appcheck-18.0.0/AndroidManifest.xml:25:13-27:85
+74-->[com.google.firebase:firebase-appcheck:18.0.0] /home/divyansh/.gradle/caches/9.4.1/transforms/36083a99929c5b8509af84426e9d71db/transformed/firebase-appcheck-18.0.0/AndroidManifest.xml:25:13-27:85
 75                android:name="com.google.firebase.components:com.google.firebase.appcheck.FirebaseAppCheckKtxRegistrar"
-75-->[com.google.firebase:firebase-appcheck:18.0.0] /home/bhavya/.gradle/caches/9.4.1/transforms/36083a99929c5b8509af84426e9d71db/transformed/firebase-appcheck-18.0.0/AndroidManifest.xml:26:17-120
+75-->[com.google.firebase:firebase-appcheck:18.0.0] /home/divyansh/.gradle/caches/9.4.1/transforms/36083a99929c5b8509af84426e9d71db/transformed/firebase-appcheck-18.0.0/AndroidManifest.xml:26:17-120
 76                android:value="com.google.firebase.components.ComponentRegistrar" />
-76-->[com.google.firebase:firebase-appcheck:18.0.0] /home/bhavya/.gradle/caches/9.4.1/transforms/36083a99929c5b8509af84426e9d71db/transformed/firebase-appcheck-18.0.0/AndroidManifest.xml:27:17-82
+76-->[com.google.firebase:firebase-appcheck:18.0.0] /home/divyansh/.gradle/caches/9.4.1/transforms/36083a99929c5b8509af84426e9d71db/transformed/firebase-appcheck-18.0.0/AndroidManifest.xml:27:17-82
 77            <meta-data
-77-->[com.google.firebase:firebase-appcheck:18.0.0] /home/bhavya/.gradle/caches/9.4.1/transforms/36083a99929c5b8509af84426e9d71db/transformed/firebase-appcheck-18.0.0/AndroidManifest.xml:28:13-30:85
+77-->[com.google.firebase:firebase-appcheck:18.0.0] /home/divyansh/.gradle/caches/9.4.1/transforms/36083a99929c5b8509af84426e9d71db/transformed/firebase-appcheck-18.0.0/AndroidManifest.xml:28:13-30:85
 78                android:name="com.google.firebase.components:com.google.firebase.appcheck.FirebaseAppCheckRegistrar"
-78-->[com.google.firebase:firebase-appcheck:18.0.0] /home/bhavya/.gradle/caches/9.4.1/transforms/36083a99929c5b8509af84426e9d71db/transformed/firebase-appcheck-18.0.0/AndroidManifest.xml:29:17-117
+78-->[com.google.firebase:firebase-appcheck:18.0.0] /home/divyansh/.gradle/caches/9.4.1/transforms/36083a99929c5b8509af84426e9d71db/transformed/firebase-appcheck-18.0.0/AndroidManifest.xml:29:17-117
 79                android:value="com.google.firebase.components.ComponentRegistrar" />
-79-->[com.google.firebase:firebase-appcheck:18.0.0] /home/bhavya/.gradle/caches/9.4.1/transforms/36083a99929c5b8509af84426e9d71db/transformed/firebase-appcheck-18.0.0/AndroidManifest.xml:30:17-82
+79-->[com.google.firebase:firebase-appcheck:18.0.0] /home/divyansh/.gradle/caches/9.4.1/transforms/36083a99929c5b8509af84426e9d71db/transformed/firebase-appcheck-18.0.0/AndroidManifest.xml:30:17-82
 80            <meta-data
-80-->[com.google.firebase:firebase-common-ktx:21.0.0] /home/bhavya/.gradle/caches/9.4.1/transforms/deabc14e501bbbdc3a5c8c89862b198d/transformed/firebase-common-ktx-21.0.0/AndroidManifest.xml:12:13-14:85
+80-->[com.google.firebase:firebase-common-ktx:21.0.0] /home/divyansh/.gradle/caches/9.4.1/transforms/deabc14e501bbbdc3a5c8c89862b198d/transformed/firebase-common-ktx-21.0.0/AndroidManifest.xml:12:13-14:85
 81                android:name="com.google.firebase.components:com.google.firebase.ktx.FirebaseCommonLegacyRegistrar"
-81-->[com.google.firebase:firebase-common-ktx:21.0.0] /home/bhavya/.gradle/caches/9.4.1/transforms/deabc14e501bbbdc3a5c8c89862b198d/transformed/firebase-common-ktx-21.0.0/AndroidManifest.xml:13:17-116
+81-->[com.google.firebase:firebase-common-ktx:21.0.0] /home/divyansh/.gradle/caches/9.4.1/transforms/deabc14e501bbbdc3a5c8c89862b198d/transformed/firebase-common-ktx-21.0.0/AndroidManifest.xml:13:17-116
 82                android:value="com.google.firebase.components.ComponentRegistrar" />
-82-->[com.google.firebase:firebase-common-ktx:21.0.0] /home/bhavya/.gradle/caches/9.4.1/transforms/deabc14e501bbbdc3a5c8c89862b198d/transformed/firebase-common-ktx-21.0.0/AndroidManifest.xml:14:17-82
+82-->[com.google.firebase:firebase-common-ktx:21.0.0] /home/divyansh/.gradle/caches/9.4.1/transforms/deabc14e501bbbdc3a5c8c89862b198d/transformed/firebase-common-ktx-21.0.0/AndroidManifest.xml:14:17-82
 83            <meta-data
-83-->[com.google.firebase:firebase-common:21.0.0] /home/bhavya/.gradle/caches/9.4.1/transforms/d1b0679d3079fb1eaa2687e2503f183e/transformed/firebase-common-21.0.0/AndroidManifest.xml:35:13-37:85
+83-->[com.google.firebase:firebase-common:21.0.0] /home/divyansh/.gradle/caches/9.4.1/transforms/d1b0679d3079fb1eaa2687e2503f183e/transformed/firebase-common-21.0.0/AndroidManifest.xml:35:13-37:85
 84                android:name="com.google.firebase.components:com.google.firebase.FirebaseCommonKtxRegistrar"
-84-->[com.google.firebase:firebase-common:21.0.0] /home/bhavya/.gradle/caches/9.4.1/transforms/d1b0679d3079fb1eaa2687e2503f183e/transformed/firebase-common-21.0.0/AndroidManifest.xml:36:17-109
+84-->[com.google.firebase:firebase-common:21.0.0] /home/divyansh/.gradle/caches/9.4.1/transforms/d1b0679d3079fb1eaa2687e2503f183e/transformed/firebase-common-21.0.0/AndroidManifest.xml:36:17-109
 85                android:value="com.google.firebase.components.ComponentRegistrar" />
-85-->[com.google.firebase:firebase-common:21.0.0] /home/bhavya/.gradle/caches/9.4.1/transforms/d1b0679d3079fb1eaa2687e2503f183e/transformed/firebase-common-21.0.0/AndroidManifest.xml:37:17-82
+85-->[com.google.firebase:firebase-common:21.0.0] /home/divyansh/.gradle/caches/9.4.1/transforms/d1b0679d3079fb1eaa2687e2503f183e/transformed/firebase-common-21.0.0/AndroidManifest.xml:37:17-82
 86        </service>
 87
 88        <activity
-88-->[com.google.firebase:firebase-auth:23.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:29:9-46:20
+88-->[com.google.firebase:firebase-auth:23.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:29:9-46:20
 89            android:name="com.google.firebase.auth.internal.GenericIdpActivity"
-89-->[com.google.firebase:firebase-auth:23.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:30:13-80
+89-->[com.google.firebase:firebase-auth:23.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:30:13-80
 90            android:excludeFromRecents="true"
-90-->[com.google.firebase:firebase-auth:23.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:31:13-46
+90-->[com.google.firebase:firebase-auth:23.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:31:13-46
 91            android:exported="true"
-91-->[com.google.firebase:firebase-auth:23.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:32:13-36
+91-->[com.google.firebase:firebase-auth:23.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:32:13-36
 92            android:launchMode="singleTask"
-92-->[com.google.firebase:firebase-auth:23.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:33:13-44
+92-->[com.google.firebase:firebase-auth:23.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:33:13-44
 93            android:theme="@android:style/Theme.Translucent.NoTitleBar" >
-93-->[com.google.firebase:firebase-auth:23.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:34:13-72
+93-->[com.google.firebase:firebase-auth:23.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:34:13-72
 94            <intent-filter>
-94-->[com.google.firebase:firebase-auth:23.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:35:13-45:29
+94-->[com.google.firebase:firebase-auth:23.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:35:13-45:29
 95                <action android:name="android.intent.action.VIEW" />
-95-->[com.google.firebase:firebase-auth:23.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:36:17-69
-95-->[com.google.firebase:firebase-auth:23.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:36:25-66
+95-->[com.google.firebase:firebase-auth:23.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:36:17-69
+95-->[com.google.firebase:firebase-auth:23.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:36:25-66
 96
 97                <category android:name="android.intent.category.DEFAULT" />
-97-->[com.google.firebase:firebase-auth:23.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:38:17-76
-97-->[com.google.firebase:firebase-auth:23.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:38:27-73
+97-->[com.google.firebase:firebase-auth:23.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:38:17-76
+97-->[com.google.firebase:firebase-auth:23.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:38:27-73
 98                <category android:name="android.intent.category.BROWSABLE" />
-98-->[com.google.firebase:firebase-auth:23.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:39:17-78
-98-->[com.google.firebase:firebase-auth:23.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:39:27-75
+98-->[com.google.firebase:firebase-auth:23.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:39:17-78
+98-->[com.google.firebase:firebase-auth:23.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:39:27-75
 99
 100                <data
-100-->[com.google.firebase:firebase-auth:23.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:41:17-44:51
+100-->[com.google.firebase:firebase-auth:23.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:41:17-44:51
 101                    android:host="firebase.auth"
-101-->[com.google.firebase:firebase-auth:23.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:42:21-49
+101-->[com.google.firebase:firebase-auth:23.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:42:21-49
 102                    android:path="/"
-102-->[com.google.firebase:firebase-auth:23.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:43:21-37
+102-->[com.google.firebase:firebase-auth:23.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:43:21-37
 103                    android:scheme="genericidp" />
-103-->[com.google.firebase:firebase-auth:23.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:44:21-48
+103-->[com.google.firebase:firebase-auth:23.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:44:21-48
 104            </intent-filter>
 105        </activity>
 106        <activity
-106-->[com.google.firebase:firebase-auth:23.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:47:9-64:20
+106-->[com.google.firebase:firebase-auth:23.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:47:9-64:20
 107            android:name="com.google.firebase.auth.internal.RecaptchaActivity"
-107-->[com.google.firebase:firebase-auth:23.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:48:13-79
+107-->[com.google.firebase:firebase-auth:23.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:48:13-79
 108            android:excludeFromRecents="true"
-108-->[com.google.firebase:firebase-auth:23.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:49:13-46
+108-->[com.google.firebase:firebase-auth:23.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:49:13-46
 109            android:exported="true"
-109-->[com.google.firebase:firebase-auth:23.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:50:13-36
+109-->[com.google.firebase:firebase-auth:23.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:50:13-36
 110            android:launchMode="singleTask"
-110-->[com.google.firebase:firebase-auth:23.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:51:13-44
+110-->[com.google.firebase:firebase-auth:23.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:51:13-44
 111            android:theme="@android:style/Theme.Translucent.NoTitleBar" >
-111-->[com.google.firebase:firebase-auth:23.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:52:13-72
+111-->[com.google.firebase:firebase-auth:23.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:52:13-72
 112            <intent-filter>
-112-->[com.google.firebase:firebase-auth:23.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:53:13-63:29
+112-->[com.google.firebase:firebase-auth:23.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:53:13-63:29
 113                <action android:name="android.intent.action.VIEW" />
-113-->[com.google.firebase:firebase-auth:23.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:36:17-69
-113-->[com.google.firebase:firebase-auth:23.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:36:25-66
+113-->[com.google.firebase:firebase-auth:23.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:36:17-69
+113-->[com.google.firebase:firebase-auth:23.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:36:25-66
 114
 115                <category android:name="android.intent.category.DEFAULT" />
-115-->[com.google.firebase:firebase-auth:23.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:38:17-76
-115-->[com.google.firebase:firebase-auth:23.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:38:27-73
+115-->[com.google.firebase:firebase-auth:23.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:38:17-76
+115-->[com.google.firebase:firebase-auth:23.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:38:27-73
 116                <category android:name="android.intent.category.BROWSABLE" />
-116-->[com.google.firebase:firebase-auth:23.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:39:17-78
-116-->[com.google.firebase:firebase-auth:23.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:39:27-75
+116-->[com.google.firebase:firebase-auth:23.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:39:17-78
+116-->[com.google.firebase:firebase-auth:23.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:39:27-75
 117
 118                <data
-118-->[com.google.firebase:firebase-auth:23.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:41:17-44:51
+118-->[com.google.firebase:firebase-auth:23.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:41:17-44:51
 119                    android:host="firebase.auth"
-119-->[com.google.firebase:firebase-auth:23.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:42:21-49
+119-->[com.google.firebase:firebase-auth:23.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:42:21-49
 120                    android:path="/"
-120-->[com.google.firebase:firebase-auth:23.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:43:21-37
+120-->[com.google.firebase:firebase-auth:23.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:43:21-37
 121                    android:scheme="recaptcha" />
-121-->[com.google.firebase:firebase-auth:23.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:44:21-48
+121-->[com.google.firebase:firebase-auth:23.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/6ecfde163896b1ea0c19519271e86904/transformed/firebase-auth-23.1.0/AndroidManifest.xml:44:21-48
 122            </intent-filter>
 123        </activity>
 124
 125        <provider
-125-->[com.google.firebase:firebase-common:21.0.0] /home/bhavya/.gradle/caches/9.4.1/transforms/d1b0679d3079fb1eaa2687e2503f183e/transformed/firebase-common-21.0.0/AndroidManifest.xml:23:9-28:39
+125-->[com.google.firebase:firebase-common:21.0.0] /home/divyansh/.gradle/caches/9.4.1/transforms/d1b0679d3079fb1eaa2687e2503f183e/transformed/firebase-common-21.0.0/AndroidManifest.xml:23:9-28:39
 126            android:name="com.google.firebase.provider.FirebaseInitProvider"
-126-->[com.google.firebase:firebase-common:21.0.0] /home/bhavya/.gradle/caches/9.4.1/transforms/d1b0679d3079fb1eaa2687e2503f183e/transformed/firebase-common-21.0.0/AndroidManifest.xml:24:13-77
+126-->[com.google.firebase:firebase-common:21.0.0] /home/divyansh/.gradle/caches/9.4.1/transforms/d1b0679d3079fb1eaa2687e2503f183e/transformed/firebase-common-21.0.0/AndroidManifest.xml:24:13-77
 127            android:authorities="IMS.assignment.firebaseinitprovider"
-127-->[com.google.firebase:firebase-common:21.0.0] /home/bhavya/.gradle/caches/9.4.1/transforms/d1b0679d3079fb1eaa2687e2503f183e/transformed/firebase-common-21.0.0/AndroidManifest.xml:25:13-72
+127-->[com.google.firebase:firebase-common:21.0.0] /home/divyansh/.gradle/caches/9.4.1/transforms/d1b0679d3079fb1eaa2687e2503f183e/transformed/firebase-common-21.0.0/AndroidManifest.xml:25:13-72
 128            android:directBootAware="true"
-128-->[com.google.firebase:firebase-common:21.0.0] /home/bhavya/.gradle/caches/9.4.1/transforms/d1b0679d3079fb1eaa2687e2503f183e/transformed/firebase-common-21.0.0/AndroidManifest.xml:26:13-43
+128-->[com.google.firebase:firebase-common:21.0.0] /home/divyansh/.gradle/caches/9.4.1/transforms/d1b0679d3079fb1eaa2687e2503f183e/transformed/firebase-common-21.0.0/AndroidManifest.xml:26:13-43
 129            android:exported="false"
-129-->[com.google.firebase:firebase-common:21.0.0] /home/bhavya/.gradle/caches/9.4.1/transforms/d1b0679d3079fb1eaa2687e2503f183e/transformed/firebase-common-21.0.0/AndroidManifest.xml:27:13-37
+129-->[com.google.firebase:firebase-common:21.0.0] /home/divyansh/.gradle/caches/9.4.1/transforms/d1b0679d3079fb1eaa2687e2503f183e/transformed/firebase-common-21.0.0/AndroidManifest.xml:27:13-37
 130            android:initOrder="100" />
-130-->[com.google.firebase:firebase-common:21.0.0] /home/bhavya/.gradle/caches/9.4.1/transforms/d1b0679d3079fb1eaa2687e2503f183e/transformed/firebase-common-21.0.0/AndroidManifest.xml:28:13-36
+130-->[com.google.firebase:firebase-common:21.0.0] /home/divyansh/.gradle/caches/9.4.1/transforms/d1b0679d3079fb1eaa2687e2503f183e/transformed/firebase-common-21.0.0/AndroidManifest.xml:28:13-36
 131        <provider
-131-->[androidx.emoji2:emoji2:1.3.0] /home/bhavya/.gradle/caches/9.4.1/transforms/0fbffb586f1b249822f40ec9d9299c08/transformed/emoji2-1.3.0/AndroidManifest.xml:24:9-32:20
+131-->[androidx.emoji2:emoji2:1.3.0] /home/divyansh/.gradle/caches/9.4.1/transforms/0fbffb586f1b249822f40ec9d9299c08/transformed/emoji2-1.3.0/AndroidManifest.xml:24:9-32:20
 132            android:name="androidx.startup.InitializationProvider"
-132-->[androidx.emoji2:emoji2:1.3.0] /home/bhavya/.gradle/caches/9.4.1/transforms/0fbffb586f1b249822f40ec9d9299c08/transformed/emoji2-1.3.0/AndroidManifest.xml:25:13-67
+132-->[androidx.emoji2:emoji2:1.3.0] /home/divyansh/.gradle/caches/9.4.1/transforms/0fbffb586f1b249822f40ec9d9299c08/transformed/emoji2-1.3.0/AndroidManifest.xml:25:13-67
 133            android:authorities="IMS.assignment.androidx-startup"
-133-->[androidx.emoji2:emoji2:1.3.0] /home/bhavya/.gradle/caches/9.4.1/transforms/0fbffb586f1b249822f40ec9d9299c08/transformed/emoji2-1.3.0/AndroidManifest.xml:26:13-68
+133-->[androidx.emoji2:emoji2:1.3.0] /home/divyansh/.gradle/caches/9.4.1/transforms/0fbffb586f1b249822f40ec9d9299c08/transformed/emoji2-1.3.0/AndroidManifest.xml:26:13-68
 134            android:exported="false" >
-134-->[androidx.emoji2:emoji2:1.3.0] /home/bhavya/.gradle/caches/9.4.1/transforms/0fbffb586f1b249822f40ec9d9299c08/transformed/emoji2-1.3.0/AndroidManifest.xml:27:13-37
+134-->[androidx.emoji2:emoji2:1.3.0] /home/divyansh/.gradle/caches/9.4.1/transforms/0fbffb586f1b249822f40ec9d9299c08/transformed/emoji2-1.3.0/AndroidManifest.xml:27:13-37
 135            <meta-data
-135-->[androidx.emoji2:emoji2:1.3.0] /home/bhavya/.gradle/caches/9.4.1/transforms/0fbffb586f1b249822f40ec9d9299c08/transformed/emoji2-1.3.0/AndroidManifest.xml:29:13-31:52
+135-->[androidx.emoji2:emoji2:1.3.0] /home/divyansh/.gradle/caches/9.4.1/transforms/0fbffb586f1b249822f40ec9d9299c08/transformed/emoji2-1.3.0/AndroidManifest.xml:29:13-31:52
 136                android:name="androidx.emoji2.text.EmojiCompatInitializer"
-136-->[androidx.emoji2:emoji2:1.3.0] /home/bhavya/.gradle/caches/9.4.1/transforms/0fbffb586f1b249822f40ec9d9299c08/transformed/emoji2-1.3.0/AndroidManifest.xml:30:17-75
+136-->[androidx.emoji2:emoji2:1.3.0] /home/divyansh/.gradle/caches/9.4.1/transforms/0fbffb586f1b249822f40ec9d9299c08/transformed/emoji2-1.3.0/AndroidManifest.xml:30:17-75
 137                android:value="androidx.startup" />
-137-->[androidx.emoji2:emoji2:1.3.0] /home/bhavya/.gradle/caches/9.4.1/transforms/0fbffb586f1b249822f40ec9d9299c08/transformed/emoji2-1.3.0/AndroidManifest.xml:31:17-49
+137-->[androidx.emoji2:emoji2:1.3.0] /home/divyansh/.gradle/caches/9.4.1/transforms/0fbffb586f1b249822f40ec9d9299c08/transformed/emoji2-1.3.0/AndroidManifest.xml:31:17-49
 138            <meta-data
-138-->[androidx.lifecycle:lifecycle-process:2.8.5] /home/bhavya/.gradle/caches/9.4.1/transforms/1d629d94ad35b4712939e30aea7d60ce/transformed/lifecycle-process-2.8.5/AndroidManifest.xml:29:13-31:52
+138-->[androidx.lifecycle:lifecycle-process:2.8.5] /home/divyansh/.gradle/caches/9.4.1/transforms/1d629d94ad35b4712939e30aea7d60ce/transformed/lifecycle-process-2.8.5/AndroidManifest.xml:29:13-31:52
 139                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
-139-->[androidx.lifecycle:lifecycle-process:2.8.5] /home/bhavya/.gradle/caches/9.4.1/transforms/1d629d94ad35b4712939e30aea7d60ce/transformed/lifecycle-process-2.8.5/AndroidManifest.xml:30:17-78
+139-->[androidx.lifecycle:lifecycle-process:2.8.5] /home/divyansh/.gradle/caches/9.4.1/transforms/1d629d94ad35b4712939e30aea7d60ce/transformed/lifecycle-process-2.8.5/AndroidManifest.xml:30:17-78
 140                android:value="androidx.startup" />
-140-->[androidx.lifecycle:lifecycle-process:2.8.5] /home/bhavya/.gradle/caches/9.4.1/transforms/1d629d94ad35b4712939e30aea7d60ce/transformed/lifecycle-process-2.8.5/AndroidManifest.xml:31:17-49
+140-->[androidx.lifecycle:lifecycle-process:2.8.5] /home/divyansh/.gradle/caches/9.4.1/transforms/1d629d94ad35b4712939e30aea7d60ce/transformed/lifecycle-process-2.8.5/AndroidManifest.xml:31:17-49
 141            <meta-data
-141-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/bhavya/.gradle/caches/9.4.1/transforms/cabe5ecfc86b514224b7c1cd9045ec90/transformed/profileinstaller-1.3.1/AndroidManifest.xml:29:13-31:52
+141-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/divyansh/.gradle/caches/9.4.1/transforms/cabe5ecfc86b514224b7c1cd9045ec90/transformed/profileinstaller-1.3.1/AndroidManifest.xml:29:13-31:52
 142                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
-142-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/bhavya/.gradle/caches/9.4.1/transforms/cabe5ecfc86b514224b7c1cd9045ec90/transformed/profileinstaller-1.3.1/AndroidManifest.xml:30:17-85
+142-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/divyansh/.gradle/caches/9.4.1/transforms/cabe5ecfc86b514224b7c1cd9045ec90/transformed/profileinstaller-1.3.1/AndroidManifest.xml:30:17-85
 143                android:value="androidx.startup" />
-143-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/bhavya/.gradle/caches/9.4.1/transforms/cabe5ecfc86b514224b7c1cd9045ec90/transformed/profileinstaller-1.3.1/AndroidManifest.xml:31:17-49
+143-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/divyansh/.gradle/caches/9.4.1/transforms/cabe5ecfc86b514224b7c1cd9045ec90/transformed/profileinstaller-1.3.1/AndroidManifest.xml:31:17-49
 144        </provider>
 145
 146        <service
-146-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] /home/bhavya/.gradle/caches/9.4.1/transforms/0c08c94fdef97725ce614c52fa518613/transformed/credentials-play-services-auth-1.2.0-rc01/AndroidManifest.xml:24:9-32:19
+146-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] /home/divyansh/.gradle/caches/9.4.1/transforms/0c08c94fdef97725ce614c52fa518613/transformed/credentials-play-services-auth-1.2.0-rc01/AndroidManifest.xml:24:9-32:19
 147            android:name="androidx.credentials.playservices.CredentialProviderMetadataHolder"
-147-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] /home/bhavya/.gradle/caches/9.4.1/transforms/0c08c94fdef97725ce614c52fa518613/transformed/credentials-play-services-auth-1.2.0-rc01/AndroidManifest.xml:25:13-94
+147-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] /home/divyansh/.gradle/caches/9.4.1/transforms/0c08c94fdef97725ce614c52fa518613/transformed/credentials-play-services-auth-1.2.0-rc01/AndroidManifest.xml:25:13-94
 148            android:enabled="true"
-148-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] /home/bhavya/.gradle/caches/9.4.1/transforms/0c08c94fdef97725ce614c52fa518613/transformed/credentials-play-services-auth-1.2.0-rc01/AndroidManifest.xml:26:13-35
+148-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] /home/divyansh/.gradle/caches/9.4.1/transforms/0c08c94fdef97725ce614c52fa518613/transformed/credentials-play-services-auth-1.2.0-rc01/AndroidManifest.xml:26:13-35
 149            android:exported="false" >
-149-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] /home/bhavya/.gradle/caches/9.4.1/transforms/0c08c94fdef97725ce614c52fa518613/transformed/credentials-play-services-auth-1.2.0-rc01/AndroidManifest.xml:27:13-37
+149-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] /home/divyansh/.gradle/caches/9.4.1/transforms/0c08c94fdef97725ce614c52fa518613/transformed/credentials-play-services-auth-1.2.0-rc01/AndroidManifest.xml:27:13-37
 150            <meta-data
-150-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] /home/bhavya/.gradle/caches/9.4.1/transforms/0c08c94fdef97725ce614c52fa518613/transformed/credentials-play-services-auth-1.2.0-rc01/AndroidManifest.xml:29:13-31:104
+150-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] /home/divyansh/.gradle/caches/9.4.1/transforms/0c08c94fdef97725ce614c52fa518613/transformed/credentials-play-services-auth-1.2.0-rc01/AndroidManifest.xml:29:13-31:104
 151                android:name="androidx.credentials.CREDENTIAL_PROVIDER_KEY"
-151-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] /home/bhavya/.gradle/caches/9.4.1/transforms/0c08c94fdef97725ce614c52fa518613/transformed/credentials-play-services-auth-1.2.0-rc01/AndroidManifest.xml:30:17-76
+151-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] /home/divyansh/.gradle/caches/9.4.1/transforms/0c08c94fdef97725ce614c52fa518613/transformed/credentials-play-services-auth-1.2.0-rc01/AndroidManifest.xml:30:17-76
 152                android:value="androidx.credentials.playservices.CredentialProviderPlayServicesImpl" />
-152-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] /home/bhavya/.gradle/caches/9.4.1/transforms/0c08c94fdef97725ce614c52fa518613/transformed/credentials-play-services-auth-1.2.0-rc01/AndroidManifest.xml:31:17-101
+152-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] /home/divyansh/.gradle/caches/9.4.1/transforms/0c08c94fdef97725ce614c52fa518613/transformed/credentials-play-services-auth-1.2.0-rc01/AndroidManifest.xml:31:17-101
 153        </service>
 154
 155        <activity
-155-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] /home/bhavya/.gradle/caches/9.4.1/transforms/0c08c94fdef97725ce614c52fa518613/transformed/credentials-play-services-auth-1.2.0-rc01/AndroidManifest.xml:34:9-41:20
+155-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] /home/divyansh/.gradle/caches/9.4.1/transforms/0c08c94fdef97725ce614c52fa518613/transformed/credentials-play-services-auth-1.2.0-rc01/AndroidManifest.xml:34:9-41:20
 156            android:name="androidx.credentials.playservices.HiddenActivity"
-156-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] /home/bhavya/.gradle/caches/9.4.1/transforms/0c08c94fdef97725ce614c52fa518613/transformed/credentials-play-services-auth-1.2.0-rc01/AndroidManifest.xml:35:13-76
+156-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] /home/divyansh/.gradle/caches/9.4.1/transforms/0c08c94fdef97725ce614c52fa518613/transformed/credentials-play-services-auth-1.2.0-rc01/AndroidManifest.xml:35:13-76
 157            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
-157-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] /home/bhavya/.gradle/caches/9.4.1/transforms/0c08c94fdef97725ce614c52fa518613/transformed/credentials-play-services-auth-1.2.0-rc01/AndroidManifest.xml:36:13-87
+157-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] /home/divyansh/.gradle/caches/9.4.1/transforms/0c08c94fdef97725ce614c52fa518613/transformed/credentials-play-services-auth-1.2.0-rc01/AndroidManifest.xml:36:13-87
 158            android:enabled="true"
-158-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] /home/bhavya/.gradle/caches/9.4.1/transforms/0c08c94fdef97725ce614c52fa518613/transformed/credentials-play-services-auth-1.2.0-rc01/AndroidManifest.xml:37:13-35
+158-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] /home/divyansh/.gradle/caches/9.4.1/transforms/0c08c94fdef97725ce614c52fa518613/transformed/credentials-play-services-auth-1.2.0-rc01/AndroidManifest.xml:37:13-35
 159            android:exported="false"
-159-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] /home/bhavya/.gradle/caches/9.4.1/transforms/0c08c94fdef97725ce614c52fa518613/transformed/credentials-play-services-auth-1.2.0-rc01/AndroidManifest.xml:38:13-37
+159-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] /home/divyansh/.gradle/caches/9.4.1/transforms/0c08c94fdef97725ce614c52fa518613/transformed/credentials-play-services-auth-1.2.0-rc01/AndroidManifest.xml:38:13-37
 160            android:fitsSystemWindows="true"
-160-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] /home/bhavya/.gradle/caches/9.4.1/transforms/0c08c94fdef97725ce614c52fa518613/transformed/credentials-play-services-auth-1.2.0-rc01/AndroidManifest.xml:39:13-45
+160-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] /home/divyansh/.gradle/caches/9.4.1/transforms/0c08c94fdef97725ce614c52fa518613/transformed/credentials-play-services-auth-1.2.0-rc01/AndroidManifest.xml:39:13-45
 161            android:theme="@style/Theme.Hidden" >
-161-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] /home/bhavya/.gradle/caches/9.4.1/transforms/0c08c94fdef97725ce614c52fa518613/transformed/credentials-play-services-auth-1.2.0-rc01/AndroidManifest.xml:40:13-48
+161-->[androidx.credentials:credentials-play-services-auth:1.2.0-rc01] /home/divyansh/.gradle/caches/9.4.1/transforms/0c08c94fdef97725ce614c52fa518613/transformed/credentials-play-services-auth-1.2.0-rc01/AndroidManifest.xml:40:13-48
 162        </activity>
 163        <activity
-163-->[com.google.android.gms:play-services-auth:20.7.0] /home/bhavya/.gradle/caches/9.4.1/transforms/b1a106346df09018c5d5da3d9dbd1bd4/transformed/play-services-auth-20.7.0/AndroidManifest.xml:23:9-27:75
+163-->[com.google.android.gms:play-services-auth:20.7.0] /home/divyansh/.gradle/caches/9.4.1/transforms/b1a106346df09018c5d5da3d9dbd1bd4/transformed/play-services-auth-20.7.0/AndroidManifest.xml:23:9-27:75
 164            android:name="com.google.android.gms.auth.api.signin.internal.SignInHubActivity"
-164-->[com.google.android.gms:play-services-auth:20.7.0] /home/bhavya/.gradle/caches/9.4.1/transforms/b1a106346df09018c5d5da3d9dbd1bd4/transformed/play-services-auth-20.7.0/AndroidManifest.xml:24:13-93
+164-->[com.google.android.gms:play-services-auth:20.7.0] /home/divyansh/.gradle/caches/9.4.1/transforms/b1a106346df09018c5d5da3d9dbd1bd4/transformed/play-services-auth-20.7.0/AndroidManifest.xml:24:13-93
 165            android:excludeFromRecents="true"
-165-->[com.google.android.gms:play-services-auth:20.7.0] /home/bhavya/.gradle/caches/9.4.1/transforms/b1a106346df09018c5d5da3d9dbd1bd4/transformed/play-services-auth-20.7.0/AndroidManifest.xml:25:13-46
+165-->[com.google.android.gms:play-services-auth:20.7.0] /home/divyansh/.gradle/caches/9.4.1/transforms/b1a106346df09018c5d5da3d9dbd1bd4/transformed/play-services-auth-20.7.0/AndroidManifest.xml:25:13-46
 166            android:exported="false"
-166-->[com.google.android.gms:play-services-auth:20.7.0] /home/bhavya/.gradle/caches/9.4.1/transforms/b1a106346df09018c5d5da3d9dbd1bd4/transformed/play-services-auth-20.7.0/AndroidManifest.xml:26:13-37
+166-->[com.google.android.gms:play-services-auth:20.7.0] /home/divyansh/.gradle/caches/9.4.1/transforms/b1a106346df09018c5d5da3d9dbd1bd4/transformed/play-services-auth-20.7.0/AndroidManifest.xml:26:13-37
 167            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-167-->[com.google.android.gms:play-services-auth:20.7.0] /home/bhavya/.gradle/caches/9.4.1/transforms/b1a106346df09018c5d5da3d9dbd1bd4/transformed/play-services-auth-20.7.0/AndroidManifest.xml:27:13-72
+167-->[com.google.android.gms:play-services-auth:20.7.0] /home/divyansh/.gradle/caches/9.4.1/transforms/b1a106346df09018c5d5da3d9dbd1bd4/transformed/play-services-auth-20.7.0/AndroidManifest.xml:27:13-72
 168        <!--
 169            Service handling Google Sign-In user revocation. For apps that do not integrate with
 170            Google Sign-In, this service will never be started.
 171        -->
 172        <service
-172-->[com.google.android.gms:play-services-auth:20.7.0] /home/bhavya/.gradle/caches/9.4.1/transforms/b1a106346df09018c5d5da3d9dbd1bd4/transformed/play-services-auth-20.7.0/AndroidManifest.xml:33:9-37:51
+172-->[com.google.android.gms:play-services-auth:20.7.0] /home/divyansh/.gradle/caches/9.4.1/transforms/b1a106346df09018c5d5da3d9dbd1bd4/transformed/play-services-auth-20.7.0/AndroidManifest.xml:33:9-37:51
 173            android:name="com.google.android.gms.auth.api.signin.RevocationBoundService"
-173-->[com.google.android.gms:play-services-auth:20.7.0] /home/bhavya/.gradle/caches/9.4.1/transforms/b1a106346df09018c5d5da3d9dbd1bd4/transformed/play-services-auth-20.7.0/AndroidManifest.xml:34:13-89
+173-->[com.google.android.gms:play-services-auth:20.7.0] /home/divyansh/.gradle/caches/9.4.1/transforms/b1a106346df09018c5d5da3d9dbd1bd4/transformed/play-services-auth-20.7.0/AndroidManifest.xml:34:13-89
 174            android:exported="true"
-174-->[com.google.android.gms:play-services-auth:20.7.0] /home/bhavya/.gradle/caches/9.4.1/transforms/b1a106346df09018c5d5da3d9dbd1bd4/transformed/play-services-auth-20.7.0/AndroidManifest.xml:35:13-36
+174-->[com.google.android.gms:play-services-auth:20.7.0] /home/divyansh/.gradle/caches/9.4.1/transforms/b1a106346df09018c5d5da3d9dbd1bd4/transformed/play-services-auth-20.7.0/AndroidManifest.xml:35:13-36
 175            android:permission="com.google.android.gms.auth.api.signin.permission.REVOCATION_NOTIFICATION"
-175-->[com.google.android.gms:play-services-auth:20.7.0] /home/bhavya/.gradle/caches/9.4.1/transforms/b1a106346df09018c5d5da3d9dbd1bd4/transformed/play-services-auth-20.7.0/AndroidManifest.xml:36:13-107
+175-->[com.google.android.gms:play-services-auth:20.7.0] /home/divyansh/.gradle/caches/9.4.1/transforms/b1a106346df09018c5d5da3d9dbd1bd4/transformed/play-services-auth-20.7.0/AndroidManifest.xml:36:13-107
 176            android:visibleToInstantApps="true" />
-176-->[com.google.android.gms:play-services-auth:20.7.0] /home/bhavya/.gradle/caches/9.4.1/transforms/b1a106346df09018c5d5da3d9dbd1bd4/transformed/play-services-auth-20.7.0/AndroidManifest.xml:37:13-48
+176-->[com.google.android.gms:play-services-auth:20.7.0] /home/divyansh/.gradle/caches/9.4.1/transforms/b1a106346df09018c5d5da3d9dbd1bd4/transformed/play-services-auth-20.7.0/AndroidManifest.xml:37:13-48
 177
 178        <activity
-178-->[com.google.android.gms:play-services-base:18.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/a0db485fd910de93a7c3c19da340afcd/transformed/play-services-base-18.1.0/AndroidManifest.xml:20:9-22:45
+178-->[com.google.android.gms:play-services-base:18.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/a0db485fd910de93a7c3c19da340afcd/transformed/play-services-base-18.1.0/AndroidManifest.xml:20:9-22:45
 179            android:name="com.google.android.gms.common.api.GoogleApiActivity"
-179-->[com.google.android.gms:play-services-base:18.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/a0db485fd910de93a7c3c19da340afcd/transformed/play-services-base-18.1.0/AndroidManifest.xml:20:19-85
+179-->[com.google.android.gms:play-services-base:18.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/a0db485fd910de93a7c3c19da340afcd/transformed/play-services-base-18.1.0/AndroidManifest.xml:20:19-85
 180            android:exported="false"
-180-->[com.google.android.gms:play-services-base:18.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/a0db485fd910de93a7c3c19da340afcd/transformed/play-services-base-18.1.0/AndroidManifest.xml:22:19-43
+180-->[com.google.android.gms:play-services-base:18.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/a0db485fd910de93a7c3c19da340afcd/transformed/play-services-base-18.1.0/AndroidManifest.xml:22:19-43
 181            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-181-->[com.google.android.gms:play-services-base:18.1.0] /home/bhavya/.gradle/caches/9.4.1/transforms/a0db485fd910de93a7c3c19da340afcd/transformed/play-services-base-18.1.0/AndroidManifest.xml:21:19-78
+181-->[com.google.android.gms:play-services-base:18.1.0] /home/divyansh/.gradle/caches/9.4.1/transforms/a0db485fd910de93a7c3c19da340afcd/transformed/play-services-base-18.1.0/AndroidManifest.xml:21:19-78
 182
 183        <meta-data
-183-->[com.google.android.gms:play-services-basement:18.4.0] /home/bhavya/.gradle/caches/9.4.1/transforms/38e60eaea8003483626c8d5417db695a/transformed/play-services-basement-18.4.0/AndroidManifest.xml:6:9-122
+183-->[com.google.android.gms:play-services-basement:18.4.0] /home/divyansh/.gradle/caches/9.4.1/transforms/38e60eaea8003483626c8d5417db695a/transformed/play-services-basement-18.4.0/AndroidManifest.xml:6:9-122
 184            android:name="com.google.android.gms.version"
-184-->[com.google.android.gms:play-services-basement:18.4.0] /home/bhavya/.gradle/caches/9.4.1/transforms/38e60eaea8003483626c8d5417db695a/transformed/play-services-basement-18.4.0/AndroidManifest.xml:6:20-65
+184-->[com.google.android.gms:play-services-basement:18.4.0] /home/divyansh/.gradle/caches/9.4.1/transforms/38e60eaea8003483626c8d5417db695a/transformed/play-services-basement-18.4.0/AndroidManifest.xml:6:20-65
 185            android:value="@integer/google_play_services_version" />
-185-->[com.google.android.gms:play-services-basement:18.4.0] /home/bhavya/.gradle/caches/9.4.1/transforms/38e60eaea8003483626c8d5417db695a/transformed/play-services-basement-18.4.0/AndroidManifest.xml:6:66-119
+185-->[com.google.android.gms:play-services-basement:18.4.0] /home/divyansh/.gradle/caches/9.4.1/transforms/38e60eaea8003483626c8d5417db695a/transformed/play-services-basement-18.4.0/AndroidManifest.xml:6:66-119
 186
 187        <receiver
-187-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/bhavya/.gradle/caches/9.4.1/transforms/cabe5ecfc86b514224b7c1cd9045ec90/transformed/profileinstaller-1.3.1/AndroidManifest.xml:34:9-52:20
+187-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/divyansh/.gradle/caches/9.4.1/transforms/cabe5ecfc86b514224b7c1cd9045ec90/transformed/profileinstaller-1.3.1/AndroidManifest.xml:34:9-52:20
 188            android:name="androidx.profileinstaller.ProfileInstallReceiver"
-188-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/bhavya/.gradle/caches/9.4.1/transforms/cabe5ecfc86b514224b7c1cd9045ec90/transformed/profileinstaller-1.3.1/AndroidManifest.xml:35:13-76
+188-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/divyansh/.gradle/caches/9.4.1/transforms/cabe5ecfc86b514224b7c1cd9045ec90/transformed/profileinstaller-1.3.1/AndroidManifest.xml:35:13-76
 189            android:directBootAware="false"
-189-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/bhavya/.gradle/caches/9.4.1/transforms/cabe5ecfc86b514224b7c1cd9045ec90/transformed/profileinstaller-1.3.1/AndroidManifest.xml:36:13-44
+189-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/divyansh/.gradle/caches/9.4.1/transforms/cabe5ecfc86b514224b7c1cd9045ec90/transformed/profileinstaller-1.3.1/AndroidManifest.xml:36:13-44
 190            android:enabled="true"
-190-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/bhavya/.gradle/caches/9.4.1/transforms/cabe5ecfc86b514224b7c1cd9045ec90/transformed/profileinstaller-1.3.1/AndroidManifest.xml:37:13-35
+190-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/divyansh/.gradle/caches/9.4.1/transforms/cabe5ecfc86b514224b7c1cd9045ec90/transformed/profileinstaller-1.3.1/AndroidManifest.xml:37:13-35
 191            android:exported="true"
-191-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/bhavya/.gradle/caches/9.4.1/transforms/cabe5ecfc86b514224b7c1cd9045ec90/transformed/profileinstaller-1.3.1/AndroidManifest.xml:38:13-36
+191-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/divyansh/.gradle/caches/9.4.1/transforms/cabe5ecfc86b514224b7c1cd9045ec90/transformed/profileinstaller-1.3.1/AndroidManifest.xml:38:13-36
 192            android:permission="android.permission.DUMP" >
-192-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/bhavya/.gradle/caches/9.4.1/transforms/cabe5ecfc86b514224b7c1cd9045ec90/transformed/profileinstaller-1.3.1/AndroidManifest.xml:39:13-57
+192-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/divyansh/.gradle/caches/9.4.1/transforms/cabe5ecfc86b514224b7c1cd9045ec90/transformed/profileinstaller-1.3.1/AndroidManifest.xml:39:13-57
 193            <intent-filter>
-193-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/bhavya/.gradle/caches/9.4.1/transforms/cabe5ecfc86b514224b7c1cd9045ec90/transformed/profileinstaller-1.3.1/AndroidManifest.xml:40:13-42:29
+193-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/divyansh/.gradle/caches/9.4.1/transforms/cabe5ecfc86b514224b7c1cd9045ec90/transformed/profileinstaller-1.3.1/AndroidManifest.xml:40:13-42:29
 194                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
-194-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/bhavya/.gradle/caches/9.4.1/transforms/cabe5ecfc86b514224b7c1cd9045ec90/transformed/profileinstaller-1.3.1/AndroidManifest.xml:41:17-91
-194-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/bhavya/.gradle/caches/9.4.1/transforms/cabe5ecfc86b514224b7c1cd9045ec90/transformed/profileinstaller-1.3.1/AndroidManifest.xml:41:25-88
+194-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/divyansh/.gradle/caches/9.4.1/transforms/cabe5ecfc86b514224b7c1cd9045ec90/transformed/profileinstaller-1.3.1/AndroidManifest.xml:41:17-91
+194-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/divyansh/.gradle/caches/9.4.1/transforms/cabe5ecfc86b514224b7c1cd9045ec90/transformed/profileinstaller-1.3.1/AndroidManifest.xml:41:25-88
 195            </intent-filter>
 196            <intent-filter>
-196-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/bhavya/.gradle/caches/9.4.1/transforms/cabe5ecfc86b514224b7c1cd9045ec90/transformed/profileinstaller-1.3.1/AndroidManifest.xml:43:13-45:29
+196-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/divyansh/.gradle/caches/9.4.1/transforms/cabe5ecfc86b514224b7c1cd9045ec90/transformed/profileinstaller-1.3.1/AndroidManifest.xml:43:13-45:29
 197                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
-197-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/bhavya/.gradle/caches/9.4.1/transforms/cabe5ecfc86b514224b7c1cd9045ec90/transformed/profileinstaller-1.3.1/AndroidManifest.xml:44:17-85
-197-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/bhavya/.gradle/caches/9.4.1/transforms/cabe5ecfc86b514224b7c1cd9045ec90/transformed/profileinstaller-1.3.1/AndroidManifest.xml:44:25-82
+197-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/divyansh/.gradle/caches/9.4.1/transforms/cabe5ecfc86b514224b7c1cd9045ec90/transformed/profileinstaller-1.3.1/AndroidManifest.xml:44:17-85
+197-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/divyansh/.gradle/caches/9.4.1/transforms/cabe5ecfc86b514224b7c1cd9045ec90/transformed/profileinstaller-1.3.1/AndroidManifest.xml:44:25-82
 198            </intent-filter>
 199            <intent-filter>
-199-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/bhavya/.gradle/caches/9.4.1/transforms/cabe5ecfc86b514224b7c1cd9045ec90/transformed/profileinstaller-1.3.1/AndroidManifest.xml:46:13-48:29
+199-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/divyansh/.gradle/caches/9.4.1/transforms/cabe5ecfc86b514224b7c1cd9045ec90/transformed/profileinstaller-1.3.1/AndroidManifest.xml:46:13-48:29
 200                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
-200-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/bhavya/.gradle/caches/9.4.1/transforms/cabe5ecfc86b514224b7c1cd9045ec90/transformed/profileinstaller-1.3.1/AndroidManifest.xml:47:17-88
-200-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/bhavya/.gradle/caches/9.4.1/transforms/cabe5ecfc86b514224b7c1cd9045ec90/transformed/profileinstaller-1.3.1/AndroidManifest.xml:47:25-85
+200-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/divyansh/.gradle/caches/9.4.1/transforms/cabe5ecfc86b514224b7c1cd9045ec90/transformed/profileinstaller-1.3.1/AndroidManifest.xml:47:17-88
+200-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/divyansh/.gradle/caches/9.4.1/transforms/cabe5ecfc86b514224b7c1cd9045ec90/transformed/profileinstaller-1.3.1/AndroidManifest.xml:47:25-85
 201            </intent-filter>
 202            <intent-filter>
-202-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/bhavya/.gradle/caches/9.4.1/transforms/cabe5ecfc86b514224b7c1cd9045ec90/transformed/profileinstaller-1.3.1/AndroidManifest.xml:49:13-51:29
+202-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/divyansh/.gradle/caches/9.4.1/transforms/cabe5ecfc86b514224b7c1cd9045ec90/transformed/profileinstaller-1.3.1/AndroidManifest.xml:49:13-51:29
 203                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
-203-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/bhavya/.gradle/caches/9.4.1/transforms/cabe5ecfc86b514224b7c1cd9045ec90/transformed/profileinstaller-1.3.1/AndroidManifest.xml:50:17-95
-203-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/bhavya/.gradle/caches/9.4.1/transforms/cabe5ecfc86b514224b7c1cd9045ec90/transformed/profileinstaller-1.3.1/AndroidManifest.xml:50:25-92
+203-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/divyansh/.gradle/caches/9.4.1/transforms/cabe5ecfc86b514224b7c1cd9045ec90/transformed/profileinstaller-1.3.1/AndroidManifest.xml:50:17-95
+203-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/divyansh/.gradle/caches/9.4.1/transforms/cabe5ecfc86b514224b7c1cd9045ec90/transformed/profileinstaller-1.3.1/AndroidManifest.xml:50:25-92
 204            </intent-filter>
 205        </receiver> <!-- The activities will be merged into the manifest of the hosting app. -->
 206        <activity
-206-->[com.google.android.play:core-common:2.0.3] /home/bhavya/.gradle/caches/9.4.1/transforms/7b15a96b84cfd2b7b2bee9ab877800bd/transformed/core-common-2.0.3/AndroidManifest.xml:14:9-18:65
+206-->[com.google.android.play:core-common:2.0.3] /home/divyansh/.gradle/caches/9.4.1/transforms/7b15a96b84cfd2b7b2bee9ab877800bd/transformed/core-common-2.0.3/AndroidManifest.xml:14:9-18:65
 207            android:name="com.google.android.play.core.common.PlayCoreDialogWrapperActivity"
-207-->[com.google.android.play:core-common:2.0.3] /home/bhavya/.gradle/caches/9.4.1/transforms/7b15a96b84cfd2b7b2bee9ab877800bd/transformed/core-common-2.0.3/AndroidManifest.xml:15:13-93
+207-->[com.google.android.play:core-common:2.0.3] /home/divyansh/.gradle/caches/9.4.1/transforms/7b15a96b84cfd2b7b2bee9ab877800bd/transformed/core-common-2.0.3/AndroidManifest.xml:15:13-93
 208            android:exported="false"
-208-->[com.google.android.play:core-common:2.0.3] /home/bhavya/.gradle/caches/9.4.1/transforms/7b15a96b84cfd2b7b2bee9ab877800bd/transformed/core-common-2.0.3/AndroidManifest.xml:16:13-37
+208-->[com.google.android.play:core-common:2.0.3] /home/divyansh/.gradle/caches/9.4.1/transforms/7b15a96b84cfd2b7b2bee9ab877800bd/transformed/core-common-2.0.3/AndroidManifest.xml:16:13-37
 209            android:stateNotNeeded="true"
-209-->[com.google.android.play:core-common:2.0.3] /home/bhavya/.gradle/caches/9.4.1/transforms/7b15a96b84cfd2b7b2bee9ab877800bd/transformed/core-common-2.0.3/AndroidManifest.xml:17:13-42
+209-->[com.google.android.play:core-common:2.0.3] /home/divyansh/.gradle/caches/9.4.1/transforms/7b15a96b84cfd2b7b2bee9ab877800bd/transformed/core-common-2.0.3/AndroidManifest.xml:17:13-42
 210            android:theme="@style/Theme.PlayCore.Transparent" />
-210-->[com.google.android.play:core-common:2.0.3] /home/bhavya/.gradle/caches/9.4.1/transforms/7b15a96b84cfd2b7b2bee9ab877800bd/transformed/core-common-2.0.3/AndroidManifest.xml:18:13-62
+210-->[com.google.android.play:core-common:2.0.3] /home/divyansh/.gradle/caches/9.4.1/transforms/7b15a96b84cfd2b7b2bee9ab877800bd/transformed/core-common-2.0.3/AndroidManifest.xml:18:13-62
 211    </application>
 212
 213</manifest>

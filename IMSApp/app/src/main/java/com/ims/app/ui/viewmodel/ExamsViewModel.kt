@@ -179,7 +179,15 @@ class ExamsViewModel(
             return publishMessage == "Exam created successfully."
         }
 
-        if (!validateExamDraft()) return false
+        // When editing, only validate title and date are not blank; skip future-date check
+        if (title.isBlank() || date.isBlank()) {
+            publishMessage = "Please fill exam title and date."
+            return false
+        }
+        if (draftComponents.isEmpty()) {
+            publishMessage = "Add at least one component before saving."
+            return false
+        }
 
         val examId = editingExamId ?: return false
         val normalizedComponents = normalizeComponents(draftComponents)
@@ -319,20 +327,25 @@ class ExamsViewModel(
             return
         }
 
-        val marksMap = students.associate { student ->
+        // Only include students who have marks filled in (at least one non-empty field)
+        val filledStudents = students.filter { student ->
             val rawMarks = marksByStudentId[student.id].orEmpty()
-            val parsedMarks = rawMarks.mapIndexed { index, value ->
-                val numeric = value.toIntOrNull() ?: -1
-                val maxAllowed = exam.components.getOrNull(index)?.maxMarks ?: 0
-                numeric.coerceAtMost(maxAllowed)
-            }
-            student.id to parsedMarks
+            rawMarks.any { it.isNotBlank() }
         }
 
-        val hasInvalid = marksMap.values.any { marks -> marks.any { it < 0 } }
-        if (hasInvalid) {
-            publishMessage = "Enter marks for every student and every component."
+        if (filledStudents.isEmpty()) {
+            publishMessage = "Enter marks for at least one student."
             return
+        }
+
+        val marksMap = filledStudents.associate { student ->
+            val rawMarks = marksByStudentId[student.id].orEmpty()
+            val parsedMarks = rawMarks.mapIndexed { index, value ->
+                val numeric = value.toIntOrNull() ?: 0
+                val maxAllowed = exam.components.getOrNull(index)?.maxMarks ?: 0
+                numeric.coerceIn(0, maxAllowed)
+            }
+            student.id to parsedMarks
         }
 
         if (!repository.validateComponentMarks(examId, marksMap)) {
