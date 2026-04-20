@@ -1,76 +1,97 @@
-# DASS Assignment 3 - IMS
+# Institute Management System (IMS) - Android App
 
-Android-based Institute Management System (IMS) prototype built with Jetpack Compose.
+A modern Android Institute Management System prototype built for DASS Assignment 3 using Kotlin and Jetpack Compose.
 
-This repository contains:
+The application demonstrates role-based flows and common academic workflows such as attendance tracking, exam records, notice communication, results, and leave management.
 
-1. `Task1_Design_Report.md`
-2. `Task2_Figma_Guide.md`
-3. `Task3_Documentation.md`
-4. `Student_Details.md`
-5. `IMSApp/` (Android application source)
+## Key Features
 
-## Modules Implemented
+- Role-oriented login experience
+- Dashboard for quick academic insights
+- Attendance and attendance report views
+- Examination and result management screens
+- Notice board announcements
+- Leave request and tracking workflow
+- Settings and session handling
+- Optional Firebase-backed persistence
 
-1. Dashboard
-2. Attendance
-3. Examinations
-4. Results
-5. Notice Board
-6. Leave Management
+## Technology Stack
 
-## Tech Stack
+- Kotlin
+- Jetpack Compose (Material 3)
+- Navigation Compose
+- Android Architecture Components (ViewModel, Lifecycle)
+- Firebase (Auth, Firestore, Storage)
+- Gson and Kotlin serialization
 
-1. Kotlin
-2. Jetpack Compose (Material 3)
-3. Android Navigation Compose
-4. Firebase Realtime Database (optional but recommended)
+## Repository Structure
+
+```text
+.
+|- IMSApp/                    # Android Studio project
+|  |- app/                    # Main application module
+|- Student_Details.md         # Reference student dataset details
+|- task1.pdf                  # Assignment artifact
+|- IMS_Design_Report_UML.pdf  # UML design artifact
+```
 
 ## Prerequisites
 
-1. Android Studio (latest stable recommended)
-2. JDK 17
-3. Android SDK with API 34
-4. Internet connection for Gradle dependency download
-5. Firebase project (for cloud persistence)
+- Android Studio (latest stable recommended)
+- JDK 17
+- Android SDK 34
+- Gradle internet access for first sync
 
-## Quick Start (Local)
+## Quick Start
 
-1. Clone or download this repository.
-2. Open `IMSApp` as the project root in Android Studio.
-3. Wait for Gradle sync to complete.
-4. Connect a device or start an emulator (API 24+).
-5. Run the app.
+1. Clone this repository.
+2. Open the `IMSApp` folder in Android Studio.
+3. Let Gradle sync complete.
+4. Run on an emulator or physical device (minSdk 24).
 
-The app can run without Firebase config, but persistence will be in-memory only.
+### Build from terminal
 
-## Firebase Setup (Recommended)
+```bash
+cd IMSApp
+./gradlew :app:assembleDebug
+```
 
-Follow these steps so another person can run the app with cloud persistence:
+### Optional compile check
 
-1. Go to Firebase Console and create a project.
-2. Add an Android app in Firebase with package name:
-	`com.ims.app`
-3. Download `google-services.json`.
-4. Place the file at:
-	`IMSApp/app/google-services.json`
-5. In Firebase Console, open Realtime Database and create a database.
-6. For initial testing, you can use test mode, then tighten rules later.
-7. Re-sync Gradle and run the app.
+```bash
+cd IMSApp
+./gradlew :app:compileDebugKotlin
+```
 
-When Firebase is configured, mutable app data is synced to:
+## Firebase Configuration (Optional but Recommended)
 
-`ims_state/payload`
+The app can run without Firebase; in that case, runtime behavior is limited to local/in-memory state.
 
-## BuildConfig Identifier
+To enable cloud-backed behavior:
 
-In `IMSApp/app/build.gradle.kts`, update:
+1. Create a Firebase project.
+2. Add an Android app and use package name `com.ims.app`.
+3. Download `google-services.json` and place it in `IMSApp/app/google-services.json`.
+4. Configure Firestore and Storage in your Firebase project.
+5. Provide Firebase values through `.env` at `IMSApp/.env`:
+
+```env
+FIREBASE_API_KEY=...
+FIREBASE_APP_ID=...
+FIREBASE_PROJECT_ID=...
+FIREBASE_STORAGE_BUCKET=...
+FIREBASE_MESSAGING_SENDER_ID=...
+```
+
+## Assignment Identifier Configuration
+
+Update the `APP_IDENTIFIER` in `IMSApp/app/build.gradle.kts`:
 
 ```kotlin
 buildConfigField("String", "APP_IDENTIFIER", "\"your.rollnumber.0\"")
 ```
 
-Team submission format:
+Suggested team format:
 
 ```kotlin
 buildConfigField("String", "APP_IDENTIFIER", "\"your.rollnumber.teammate_rollnumber\"")
@@ -78,43 +99,19 @@ buildConfigField("String", "APP_IDENTIFIER", "\"your.rollnumber.teammate_rollnum
 
 ## Demo Credentials
 
-1. Admin:
-	username `admin`, password `admin123`
-2. Teacher:
-	username `teacher1` to `teacher10`, password same as username
-3. Student:
-	login using exact student name + roll number
-4. Parent:
-	username `parent1` to `parent10`, password same as username
-
-## Build From Terminal
-
-From project root:
-
-```bash
-cd IMSApp
-./gradlew :app:assembleDebug
-```
-
-To verify Kotlin compilation:
-
-```bash
-cd IMSApp
-./gradlew :app:compileDebugKotlin
-```
+- Admin: `admin` / `admin123`
+- Teacher: `teacher1` to `teacher10` (password same as username)
+- Parent: `parent1` to `parent10` (password same as username)
+- Student: use exact student name + roll number
 
 ## Troubleshooting
 
-1. Gradle sync fails:
-	verify internet, JDK 17, and Android SDK installation.
-2. Firebase not working:
-	check `IMSApp/app/google-services.json` exists and package name is `com.ims.app`.
-3. App runs but data does not persist:
-	ensure Realtime Database is created and project is correctly linked.
-4. Build error about Google services:
-	re-download `google-services.json` from the same Firebase project.
+- Gradle sync fails: verify JDK 17, SDK 34, and network access.
+- Firebase services unavailable: verify `IMSApp/app/google-services.json` and package name mapping.
+- Data not persisting: verify Firestore configuration and project credentials in `IMSApp/.env`.
+- Build issues after dependency changes: run `./gradlew clean` and sync again.
 
 ## Notes
 
-1. Student list is preloaded from local JSON for demo data.
-2. If Firebase is not configured, app behavior remains functional with local runtime state.
+- Student reference list is available in `Student_Details.md`.
+- This repository is maintained as part of coursework deliverables for DASS Assignment 3.
